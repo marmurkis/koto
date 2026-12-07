@@ -1138,16 +1138,16 @@ Object.entries(KRAW).forEach(([l, txt]) => {
 /* counters: readings for 1–10, then «сколько» */
 const COUNTERS = [
   { key: 'tsu', kj: 'つ', kana: 'つ', name: 'штуки', base: null, f: 'ひとつ ふたつ みっつ よっつ いつつ むっつ ななつ やっつ ここのつ とお', q: 'いくつ', qj: 'いくつ', qr: 'Сколько штук?',
-    nouns: [['яблоко','яблока','яблок'], ['мандарин','мандарина','мандаринов'], ['бутерброд','бутерброда','бутербродов'], ['яйцо','яйца','яиц']],
+    nouns: [['яблоко','яблока','яблок'], ['мандарин','мандарина','мандаринов'], ['апельсин','апельсина','апельсинов'], ['помидор','помидора','помидоров'], ['бутерброд','бутерброда','бутербродов'], ['яйцо','яйца','яиц'], ['коробка','коробки','коробок'], ['сумка','сумки','сумок'], ['вопрос','вопроса','вопросов']],
     tip: 'Японский счёт до 10 для вещей без особого счётного слова. 10 — просто とお, без つ.' },
   { key: 'nin', kj: '人', kana: 'にん', name: 'люди', base: ['にん'], f: 'ひとり ふたり さんにん よにん ごにん ろくにん しちにん / ななにん はちにん きゅうにん じゅうにん', q: 'なんにん', qj: '何人', qr: 'Сколько человек?',
-    nouns: [['человек','человека','человек'], ['студент','студента','студентов'], ['ребёнок','ребёнка','детей']],
+    nouns: [['человек','человека','человек'], ['студент','студента','студентов'], ['ребёнок','ребёнка','детей'], ['друг','друга','друзей'], ['учитель','учителя','учителей'], ['сотрудник','сотрудника','сотрудников'], ['брат','брата','братьев'], ['сестра','сестры','сестёр']],
     tip: '1 и 2 — особые: ひとり, ふたり. 4 — よにん, не よんにん.' },
   { key: 'dai', kj: '台', kana: 'だい', name: 'машины, техника', base: ['だい','たい'], f: 'いちだい にだい さんだい よんだい ごだい ろくだい ななだい はちだい きゅうだい じゅうだい', q: 'なんだい', qj: '何台', qr: 'Сколько машин?',
-    nouns: [['машина','машины','машин'], ['компьютер','компьютера','компьютеров'], ['велосипед','велосипеда','велосипедов'], ['телевизор','телевизора','телевизоров']],
+    nouns: [['машина','машины','машин'], ['компьютер','компьютера','компьютеров'], ['ноутбук','ноутбука','ноутбуков'], ['планшет','планшета','планшетов'], ['смартфон','смартфона','смартфонов'], ['велосипед','велосипеда','велосипедов'], ['телевизор','телевизора','телевизоров'], ['холодильник','холодильника','холодильников'], ['фотоаппарат','фотоаппарата','фотоаппаратов']],
     tip: 'Звуки не меняются. 4 — よん, 7 — なな.' },
   { key: 'mai', kj: '枚', kana: 'まい', name: 'плоские предметы', base: ['まい'], f: 'いちまい にまい さんまい よんまい ごまい ろくまい ななまい はちまい きゅうまい じゅうまい', q: 'なんまい', qj: '何枚', qr: 'Сколько марок?',
-    nouns: [['марка','марки','марок'], ['открытка','открытки','открыток'], ['рубашка','рубашки','рубашек'], ['билет','билета','билетов'], ['конверт','конверта','конвертов']],
+    nouns: [['марка','марки','марок'], ['открытка','открытки','открыток'], ['конверт','конверта','конвертов'], ['рубашка','рубашки','рубашек'], ['футболка','футболки','футболок'], ['билет','билета','билетов'], ['лист бумаги','листа бумаги','листов бумаги'], ['тарелка','тарелки','тарелок'], ['фотография','фотографии','фотографий'], ['диск','диска','дисков']],
     tip: 'Бумага, марки, открытки, рубашки, тарелки. Звуки не меняются.' },
   { key: 'kai', kj: '回', kana: 'かい', name: 'разы', base: ['かい','がい'], f: 'いっかい にかい さんかい よんかい ごかい ろっかい ななかい はちかい / はっかい きゅうかい じゅっかい / じっかい', q: 'なんかい', qj: '何回', qr: 'Сколько раз?',
     nouns: [['раз','раза','раз']],
@@ -1181,8 +1181,17 @@ const COUNTERS = [
     tip: 'ふん после 2, 5, 7, 9. ぷん после 1, 3, 4, 6, 8, 10: いっぷん, さんぷん, よんぷん, ろっぷん, じゅっぷん.' },
   { key: 'gatsu', kj: '月', kana: 'がつ', name: 'названия месяцев', base: ['がつ'], f: 'いちがつ にがつ さんがつ しがつ ごがつ ろくがつ しちがつ はちがつ くがつ じゅうがつ', q: 'なんがつ', qj: '何月', qr: 'Какой месяц?', old: 'ур. 5',
     nouns: null, fmt: n => ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь'][n - 1],
-    tip: '4 — しがつ, 7 — しちがつ, 9 — くがつ.' }
+    tip: '4 — しがつ, 7 — しちがつ, 9 — くがつ.' },
+  { key: 'satsu', kj: '冊', kana: 'さつ', name: 'книги, тетради', base: ['さつ','ざつ'], f: 'いっさつ にさつ さんさつ よんさつ ごさつ ろくさつ ななさつ はっさつ きゅうさつ じゅっさつ / じっさつ', q: 'なんさつ', qj: '何冊', qr: 'Сколько книг?', old: 'доп.',
+    nouns: [['книга','книги','книг'], ['тетрадь','тетради','тетрадей'], ['журнал','журнала','журналов'], ['словарь','словаря','словарей'], ['блокнот','блокнота','блокнотов'], ['учебник','учебника','учебников'], ['том манги','тома манги','томов манги']],
+    tip: 'Книги, тетради, журналы, словари. 1, 8, 10 → っ: いっさつ, はっさつ, じゅっさつ.' }
 ];
+const countPhrase = w => {
+  const co = COUNTERS[w.l - 1];
+  if (!co.nouns) return w.r;
+  const f = co.nouns[Math.floor(Math.random() * co.nouns.length)];
+  return w.n === 0 ? `Сколько ${f[2]}?` : `${w.n} ${ruPlural(w.n, f)}`;
+};
 const ruPlural = (n, f) => { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? f[0] : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? f[1] : f[2]; };
 const CWORDS = [];
 COUNTERS.forEach((c, ci) => {
@@ -1200,7 +1209,7 @@ const byId = Object.fromEntries(ALL.map(w => [w.id, w]));
 const SETS = {
   vocab: { list: WORDS, lessons: [1,2,3,4,5,6,7,8,9,10,11], key: 'lessons', glyph: '言葉', title: 'Слова · уроки 1–11', sub: 'Минна но нихонго I' },
   kanji: { list: KWORDS, lessons: [1,2,3,4], key: 'kl', glyph: '漢字', title: 'Кандзи · уроки 1–4', sub: 'Nihongo Challenge N4–5' },
-  count: { list: CWORDS, lessons: COUNTERS.map((_, i) => i + 1), key: 'cl', glyph: '数', title: 'Счётные суффиксы', sub: 'Штуки, люди, разы, время', tab: l => COUNTERS[l - 1].kj, trainer: true }
+  count: { list: CWORDS, lessons: [1,2,3,4,16,5,6,7,8,9,10,11,12,13,14,15], key: 'cl', glyph: '数', title: 'Счётные суффиксы', sub: 'Штуки, люди, разы, время', tab: l => COUNTERS[l - 1].kj, trainer: true }
 };
 
 /* ---------- storage ---------- */
@@ -1211,8 +1220,9 @@ const store = {
 const TRAINERS = [
   { set: 'count', glyph: '数', title: 'Счётные суффиксы', desc: 'Числа со счётными словами: штуки, люди, разы, этажи, время. Тест, карточки и письмо.', sample: '3枚 さんまい · 1回 いっかい · 3階 さんがい' }
 ];
-const S = Object.assign({ set: 'vocab', lessons: [1,2,3,4,5,6,7,8,9,10,11], kl: [1,2,3,4], cl: [1,2,3,4,5,6,7,8,9], cask: 'cr', mode: 'quiz', dir: 'jr', ask: 'read', kwhat: 'K', n: 20, kanji: true, incKnown: false }, store.get('mnn-settings', {}));
+const S = Object.assign({ set: 'vocab', lessons: [1,2,3,4,5,6,7,8,9,10,11], kl: [1,2,3,4], cl: [1,2,3,4,5,6,7,8,9,16], cask: 'cr', mode: 'quiz', dir: 'jr', ask: 'read', kwhat: 'K', n: 20, kanji: true, incKnown: false }, store.get('mnn-settings', {}));
 if (!S.l9) { if (!S.lessons.includes(9)) S.lessons.push(9); S.l9 = 1; store.set('mnn-settings', S); }
+if (!S.c16) { if (Array.isArray(S.cl) && !S.cl.includes(16)) S.cl.push(16); S.c16 = 1; store.set('mnn-settings', S); }
 if (!S.l11) { if (!S.lessons.includes(11)) S.lessons.push(11); S.l11 = 1; store.set('mnn-settings', S); }
 if (!S.l10) { if (!S.lessons.includes(10)) S.lessons.push(10); if (!S.kl.includes(4)) S.kl.push(4); S.l10 = 1; store.set('mnn-settings', S); }
 let MIST = store.get('mnn-mist', {});
@@ -1259,8 +1269,8 @@ const hasKanji = w => w.j && w.j !== w.k;
 // vocab: jr (яп→рус), rj (рус→яп); kanji: read, mean, write
 function promptHTML(w, q) {
   if (w.set === 'count') {
-    if (q === 'cg') return `<span class="tag">Счёт</span><div class="ru-big">${esc(w.r)}</div><div class="q-ask">Как сказать по-японски?</div>`;
-    return `<span class="tag">Счёт · ${esc(COUNTERS[w.l - 1].kj)}</span><div class="jp-big">${esc(w.j)}</div><div class="q-sub">${esc(w.r)}</div><div class="q-ask">Как читается?</div>`;
+    if (q === 'cg') return `<span class="tag">Счёт</span><div class="ru-big">${esc(w._r || w.r)}</div><div class="q-ask">Как сказать по-японски?</div>`;
+    return `<span class="tag">Счёт · ${esc(COUNTERS[w.l - 1].kj)}</span><div class="jp-big">${esc(w.j)}</div><div class="q-sub">${esc(w._r || w.r)}</div><div class="q-ask">Как читается?</div>`;
   }
   const tag = `<span class="tag">Урок ${w.l}${w.t === 'K' ? ' · кандзи' : ''}</span>`;
   const big = w.t === 'K' ? 'jp-huge' : 'jp-big';
@@ -1295,7 +1305,7 @@ function chipsHTML(w) {
 function fullHTML(w) {
   if (w.set === 'count') {
     const co = COUNTERS[w.l - 1];
-    return `<div class="jp-big">${esc(w.j)}</div><div class="jp-kanji"><button class="rlink" data-say="${esc(w.k)}">${esc(w.k)}</button></div><div class="ans-ru">${esc(w.r)}</div><div class="ctip">${esc(co.kj)} — ${esc(co.name)}. ${esc(co.tip)}</div>`;
+    return `<div class="jp-big">${esc(w.j)}</div><div class="jp-kanji"><button class="rlink" data-say="${esc(w.k)}">${esc(w.k)}</button></div><div class="ans-ru">${esc(w._r || w.r)}</div><div class="ctip">${esc(co.kj)} — ${esc(co.name)}. ${esc(co.tip)}</div>`;
   }
   if (w.t === 'K') {
     const words = KWORDS.filter(x => x.t === 'w' && x.base === w.j);
@@ -1471,6 +1481,7 @@ function renderQ() {
   $('qCount').textContent = `${sess.i + 1} / ${sess.total}`;
   $('qFeed').innerHTML = '';
   $('qNext').classList.add('hidden');
+  if (w.set === 'count') w._r = countPhrase(w);
   $('qCard').innerHTML = promptHTML(w, it.q);
   if (it.q === 'tv' || it.q === 'tk' || (it.typed && it.w.set === 'count')) {
     typedDone = false; kataMode = false;
@@ -1705,6 +1716,7 @@ function renderC() {
   $('cBar').style.width = (sess.i / sess.items.length * 100) + '%';
   $('cCount').textContent = `${sess.i + 1} / ${sess.items.length}`;
   $('cBtns').classList.add('hidden');
+  if (it.w.set === 'count') it.w._r = countPhrase(it.w);
   $('cCard').innerHTML = `${promptHTML(it.w, it.q)}<div class="flip-hint">Нажмите, чтобы увидеть ответ</div>`;
 }
 function flipC() {
