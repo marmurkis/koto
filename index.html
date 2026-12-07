@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Минна но нихонго · слова и кандзи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EEF4; --surface:#FFFFFF; --ink:#16233F; --muted:#5B6782; --line:#CFD8E6;
+  --accent:#2C55A0; --accent-ink:#FFFFFF; --accent-soft:#DCE6F6;
+  --ok:#3F7D2C; --ok-soft:#E1F0D8; --bad:#B23A2E; --bad-soft:#F7DEDA;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --ui:"Golos Text",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1626; --surface:#1A2338; --ink:#E7ECF6; --muted:#98A3BC; --line:#2C3754;
+    --accent:#7FA4E6; --accent-ink:#0F1626; --accent-soft:#24314F;
+    --ok:#8CC771; --ok-soft:#203321; --bad:#F08A7E; --bad-soft:#3A2124;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1626; --surface:#1A2338; --ink:#E7ECF6; --muted:#98A3BC; --line:#2C3754;
+  --accent:#7FA4E6; --accent-ink:#0F1626; --accent-soft:#24314F;
+  --ok:#8CC771; --ok-soft:#203321; --bad:#F08A7E; --bad-soft:#3A2124;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 32px}
+.hidden{display:none!important}
+
+/* Home */
+.brand{display:flex;align-items:baseline;gap:12px;margin:8px 0 20px}
+.brand .kanji{font-family:var(--jp);font-weight:700;font-size:44px;line-height:1;color:var(--accent)}
+.brand h1{font-size:20px;margin:0;font-weight:700}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.group{margin-bottom:20px}
+.group h2{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--muted)}
+.lessons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lesson{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 0 8px;text-align:center}
+.lesson b{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.lesson span{font-size:12px;color:var(--muted)}
+.lesson[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lesson[aria-pressed="true"] b{color:var(--accent)}
+.row-links{display:flex;gap:16px;margin-top:8px;font-size:14px}
+.link{background:none;border:0;padding:4px 0;color:var(--accent);font-weight:500}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px 4px;font-size:14px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.toggle{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;text-align:left}
+.switch{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.toggle[aria-pressed="true"] .switch{background:var(--accent)}
+.toggle[aria-pressed="true"] .switch::after{transform:translateX(18px)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:600;background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.stack{display:grid;gap:10px}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+/* Session */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1;flex:none}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.count{font-size:14px;color:var(--muted);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border-radius:22px;padding:22px 18px 26px;text-align:center;position:relative;min-height:210px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.card .tag{position:absolute;top:12px;left:14px;font-size:12px;color:var(--muted)}
+.speak{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--accent-soft);font-size:18px}
+.jp-big{font-family:var(--jp);font-weight:700;font-size:clamp(30px,10vw,44px);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.jp-kanji{font-family:var(--jp);font-size:22px;color:var(--muted);margin-top:6px}
+.ru-big{font-size:clamp(22px,6.5vw,28px);font-weight:600;line-height:1.3}
+.options{display:grid;gap:10px;margin-top:16px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;min-height:58px;text-align:left;font-size:16px;line-height:1.3}
+.opt .o-jp{font-family:var(--jp);font-size:21px;font-weight:700}
+.opt .o-kj{font-family:var(--jp);font-size:15px;color:var(--muted);margin-left:8px}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:15px}
+.feedback .jp{font-family:var(--jp);font-weight:700;font-size:18px}
+.next{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin-top:14px}
+.flip-hint{color:var(--muted);font-size:14px;margin-top:18px}
+.answer{border-top:1px dashed var(--line);margin-top:18px;padding-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn.no{background:var(--bad-soft);color:var(--bad)}
+.btn.yes{background:var(--ok-soft);color:var(--ok)}
+
+/* Result */
+.score{text-align:center;margin:24px 0 20px}
+.score .num{font-family:var(--jp);font-size:72px;font-weight:700;line-height:1;color:var(--accent)}
+.score p{margin:8px 0 0;color:var(--muted)}
+.mist{list-style:none;padding:0;margin:0 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.mist li{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.mist li:last-child{border-bottom:0}
+.mist .jp{font-family:var(--jp);font-weight:700;font-size:18px}
+.mist .kj{font-family:var(--jp);color:var(--muted);font-size:14px;margin-left:6px}
+.mist .ru{color:var(--muted);font-size:14px;text-align:right}
+.jp-huge{font-family:var(--jp);font-weight:700;font-size:96px;line-height:1.1}
+.q-ask{font-size:14px;color:var(--muted);margin-top:14px}
+.q-sub{font-size:18px;margin-top:6px}
+.ans-ru{font-size:18px;font-weight:600;margin-top:8px}
+.options.grid2{grid-template-columns:1fr 1fr}
+.options.grid2 .opt{text-align:center;min-height:76px}
+.opt .o-big{font-family:var(--jp);font-size:34px;font-weight:700}
+.feedback{position:relative;text-align:center;padding:16px 48px}
+.feedback .jp-huge{font-size:56px}
+.feedback .jp-big{font-size:28px}
+.lfilter{margin-bottom:2px}
+.lrow .lmain{flex:none}
+.lrow .ru{flex:1}
+.kbtn{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;font-size:16px;font-weight:700;line-height:1;padding:0}
+.kbtn[aria-pressed="true"]{border-color:var(--ok);background:var(--ok);color:var(--surface)}
+.lrow.known .lmain,.lrow.known .ru,.lrow.known .kbig,.lrow.known .kinfo{opacity:.45}
+.khead .kinfo{flex:1}
+.rgroup{margin-bottom:12px}
+.rhead{font-size:13px;color:var(--muted);margin-bottom:6px}
+.rfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.rin{font-size:20px;padding:10px}
+.rchips{display:grid;gap:6px;margin-top:12px;justify-items:center}
+.rrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.rlab{font-size:12px;color:var(--muted);min-width:26px}
+.rchip{border:1px solid var(--line);background:var(--accent-soft);border-radius:18px;padding:5px 11px;font-family:var(--jp);font-size:17px;font-weight:700;color:var(--ink)}
+.rchip span{font-size:11px}
+.rlink{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline dotted}
+.khead .rchips{justify-items:start;margin-top:4px}
+.khead .rrow{justify-content:flex-start}
+.khead .rchip{font-size:15px;padding:3px 9px}
+.trow{display:flex;gap:8px}
+.trow .tinput{flex:1;min-width:0}
+.kana-sw{flex:none;width:72px;border:2px solid var(--line);border-radius:14px;background:var(--surface);display:grid;place-items:center;align-content:center;gap:0;padding:4px}
+.kana-sw b{font-family:var(--jp);font-size:24px;line-height:1.1}
+.kana-sw small{font-size:10px;color:var(--muted)}
+.kana-sw[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.snote{margin-top:10px;font-size:14px;color:var(--accent);font-weight:600}
+.sync-title{margin:0;font-size:18px;font-weight:600}
+.sync-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.sync-card h3{margin:0;font-size:16px}
+.sync-card p{margin:0;font-size:14px;color:var(--muted)}
+.sync-box{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+.sync-card .sync-msg{color:var(--accent);font-weight:500;min-height:1em}
+.seg-set button{font-size:16px;padding:12px 4px}
+.typebox{margin-top:16px}
+.tinput{width:100%;font-family:var(--jp);font-size:24px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-align:center}
+.tinput:focus-visible{outline:none;border-color:var(--accent)}
+.tinput.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tinput.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tbtns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:10px}
+.override{display:block;margin:10px auto 0;font-size:14px}
+.search{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}
+.search:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.ltabs{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 12px;padding-bottom:4px;scrollbar-width:none}
+.ltabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:7px 14px;font-size:14px;color:var(--muted)}
+.ltabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lhead{font-size:15px;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.lgroup,.kblock{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kblock{margin-bottom:10px}
+.lrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.lrow:last-child{border-bottom:0}
+.lrow:active{background:var(--accent-soft)}
+.lrow .jp{font-family:var(--jp);font-weight:700;font-size:18px}
+.lrow .kj{font-family:var(--jp);color:var(--muted);font-size:14px;margin-left:8px}
+.lrow .ru{color:var(--muted);font-size:14px;text-align:right}
+.khead{align-items:center;justify-content:flex-start;gap:16px;background:var(--accent-soft)}
+.kbig{font-family:var(--jp);font-weight:700;font-size:48px;line-height:1;color:var(--accent);flex:none}
+.kinfo{display:grid;gap:2px}
+.kread{font-family:var(--jp);font-size:17px;font-weight:700}
+.kmean{font-size:15px}
+.mdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:8px;vertical-align:middle}
+.ex{margin-top:12px;display:grid;gap:4px;font-size:14px;color:var(--muted);text-align:left}
+.ex b{font-family:var(--jp);color:var(--ink);font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2C55A0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Кото">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <div class="brand">
+    <span class="kanji" id="brandGlyph" aria-hidden="true">言葉</span>
+    <div><h1 id="brandTitle">Слова · уроки 1–10</h1><p id="brandSub">Минна но нихонго I</p></div>
+  </div>
+
+  <div class="group">
+    <div class="seg seg-set" id="segSet">
+      <button data-v="vocab">Слова</button>
+      <button data-v="kanji">Кандзи</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2>Уроки</h2>
+    <div class="lessons" id="lessons"></div>
+    <div class="row-links"><button class="link" id="allL">Выбрать все</button><button class="link" id="noneL">Снять все</button></div>
+  </div>
+
+  <div class="group">
+    <h2>Режим</h2>
+    <div class="seg" id="segMode">
+      <button data-v="quiz">Тест</button>
+      <button data-v="cards">Карточки</button>
+      <button data-v="write">Письмо</button>
+    </div>
+    <p class="hint hidden" id="modeHint" style="text-align:left;margin-top:8px"></p>
+  </div>
+
+  <div class="group" id="gDir">
+    <h2>Направление</h2>
+    <div class="seg" id="segDir">
+      <button data-v="jr">Яп → Рус</button>
+      <button data-v="rj">Рус → Яп</button>
+      <button data-v="mix">Вперемешку</button>
+    </div>
+  </div>
+
+  <div class="group hidden" id="gWhat">
+    <h2>Что учить</h2>
+    <div class="seg" id="segWhat">
+      <button data-v="K">Кандзи</button>
+      <button data-v="w">Слова</button>
+      <button data-v="all">Всё вместе</button>
+    </div>
+  </div>
+
+  <div class="group hidden" id="gAsk">
+    <h2>Что тренировать</h2>
+    <div class="seg" id="segAsk">
+      <button data-v="read">Чтение</button>
+      <button data-v="mean">Значение</button>
+      <button data-v="write">Написание</button>
+      <button data-v="mix">Всё</button>
+    </div>
+    <p class="hint" id="askHint" style="text-align:left;margin-top:8px"></p>
+  </div>
+
+  <div class="group">
+    <h2>Сколько вопросов</h2>
+    <div class="seg" id="segN">
+      <button data-v="10">10</button>
+      <button data-v="20">20</button>
+      <button data-v="40">40</button>
+      <button data-v="0">Все</button>
+    </div>
+  </div>
+
+  <div class="group" id="gKanji">
+    <button class="toggle" id="tKanji"><span>Показывать кандзи</span><span class="switch"></span></button>
+  </div>
+
+  <div class="group hidden" id="gKnown">
+    <button class="toggle" id="tKnown"><span>Повторять выученные</span><span class="switch"></span></button>
+  </div>
+
+  <div class="stack">
+    <button class="btn" id="start">Начать</button>
+    <button class="btn ghost" id="startMist">Работа над ошибками</button>
+    <button class="btn ghost" id="openList">Список слов</button>
+  </div>
+  <p class="hint" id="poolInfo"></p>
+  <p class="hint"><button class="link" id="openSync">Перенести прогресс</button></p>
+</section>
+
+<!-- SYNC -->
+<section id="sync" class="hidden">
+  <div class="topbar">
+    <button class="close" data-exit aria-label="Выйти в меню">×</button>
+    <h2 class="sync-title">Перенести прогресс</h2>
+  </div>
+  <div class="sync-card">
+    <h3>Отсюда</h3>
+    <p>Код хранит отметки «выучено», ошибки и настройки. Скопируйте его и вставьте в другой версии тренажёра.</p>
+    <textarea id="syncOut" class="sync-box" readonly rows="4" aria-label="Код прогресса"></textarea>
+    <button class="btn" id="syncCopy">Скопировать код</button>
+    <p class="sync-msg" id="syncOutMsg"></p>
+  </div>
+  <div class="sync-card">
+    <h3>Сюда</h3>
+    <p>Вставьте код из другой версии. Выученные слова и ошибки добавятся к тем, что уже есть здесь.</p>
+    <textarea id="syncIn" class="sync-box" rows="4" placeholder="MNN1:…" aria-label="Вставьте код прогресса"></textarea>
+    <button class="btn ghost" id="syncLoad">Загрузить прогресс</button>
+    <p class="sync-msg" id="syncInMsg"></p>
+  </div>
+</section>
+
+<!-- LIST -->
+<section id="list" class="hidden">
+  <div class="topbar">
+    <button class="close" data-exit aria-label="Выйти в меню">×</button>
+    <input class="search" id="lSearch" type="search" placeholder="Поиск: かな, 漢字 или по-русски" autocomplete="off">
+  </div>
+  <div class="ltabs" id="lTabs"></div>
+  <div class="seg lfilter" id="lFilter">
+    <button data-v="all">Все</button>
+    <button data-v="learn">Учу</button>
+    <button data-v="known">Выучено</button>
+  </div>
+  <p class="hint" style="text-align:left;margin:10px 0">Галочка справа отмечает слово как выученное: оно перестанет попадать в тренировки. Нажмите на строку, чтобы услышать произношение. Красная точка — слово сейчас в ошибках.</p>
+  <div id="lBody"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="topbar">
+    <button class="close" data-exit aria-label="Выйти в меню">×</button>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="count" id="qCount"></div>
+  </div>
+  <div class="card" id="qCard"></div>
+  <div class="options" id="qOpts"></div>
+  <div id="qFeed"></div>
+  <button class="btn next hidden" id="qNext">Дальше</button>
+</section>
+
+<!-- CARDS -->
+<section id="cards" class="hidden">
+  <div class="topbar">
+    <button class="close" data-exit aria-label="Выйти в меню">×</button>
+    <div class="bar"><i id="cBar"></i></div>
+    <div class="count" id="cCount"></div>
+  </div>
+  <div class="card" id="cCard" role="button" tabindex="0"></div>
+  <div class="two hidden" id="cBtns">
+    <button class="btn no" id="cNo">Не помню</button>
+    <button class="btn yes" id="cYes">Помню</button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="hidden">
+  <div class="score"><div class="num" id="rNum"></div><p id="rText"></p></div>
+  <div id="rList"></div>
+  <div class="stack">
+    <button class="btn" id="rAgain">Повторить ошибки</button>
+    <button class="btn ghost" id="rHome">В меню</button>
+  </div>
+</section>
+
+</div>
+<script>
+const RAW = {
+1:`わたし||я
+あなた||вы (ты)
+あの ひと|あの人|он, она
+あの かた|あの方|он, она (вежливо)
+～さん||господин, госпожа (суффикс после имени)
+～ちゃん||ласкательный суффикс (для детей)
+～じん|～人|национальность (アメリカじん — американец)
+せんせい|先生|учитель (не о себе)
+きょうし|教師|учитель (о себе)
+がくせい|学生|студент
+かいしゃいん|会社員|служащий фирмы
+しゃいん|社員|сотрудник фирмы ～ (IMCの しゃいん)
+ぎんこういん|銀行員|служащий банка
+いしゃ|医者|врач
+けんきゅうしゃ|研究者|исследователь, учёный
+だいがく|大学|университет
+びょういん|病院|больница
+だれ||кто
+どなた||кто (вежливо)
+－さい|－歳|… лет (возраст)
+なんさい|何歳|сколько лет?
+おいくつ||сколько лет? (вежливо)
+はい||да
+いいえ||нет
+はじめまして。|初めまして。|Приятно познакомиться (в начале представления)|p
+～から きました。|～から 来ました。|Я приехал(а) из ～|p
+どうぞ よろしく おねがいします。|どうぞ よろしく お願いします。|Прошу любить и жаловать (в конце представления)|p
+しつれいですが|失礼ですが|Извините, но… (перед личным вопросом)|p
+おなまえは?|お名前は?|Как вас зовут?|p
+こちらは ～さんです。||Это г-н / г-жа ～|p
+アメリカ||Америка, США
+イギリス||Великобритания
+インド||Индия
+インドネシア||Индонезия
+かんこく|韓国|Южная Корея
+タイ||Таиланд
+ちゅうごく|中国|Китай
+ドイツ||Германия
+にほん|日本|Япония
+ブラジル||Бразилия`,
+2:`これ||это (рядом со мной)
+それ||это, то (рядом с собеседником)
+あれ||то (далеко от обоих)
+この ～||этот ～
+その ～||этот, тот ～ (у собеседника)
+あの ～||тот ～
+ほん|本|книга
+じしょ|辞書|словарь
+ざっし|雑誌|журнал
+しんぶん|新聞|газета
+ノート||тетрадь
+てちょう|手帳|записная книжка, блокнот
+めいし|名刺|визитная карточка
+カード||карта, карточка, открытка
+えんぴつ|鉛筆|карандаш
+ボールペン||шариковая ручка
+シャープペンシル||механический карандаш
+かぎ||ключ
+とけい|時計|часы
+かさ|傘|зонт
+かばん||портфель, сумка
+CD||компакт-диск
+テレビ||телевизор
+ラジオ||радио
+カメラ||фотоаппарат
+コンピューター||компьютер
+くるま|車|автомобиль
+つくえ|机|письменный стол
+いす||стул
+チョコレート||шоколад
+コーヒー||кофе
+おみやげ|お土産|сувенир, подарок
+えいご|英語|английский язык
+にほんご|日本語|японский язык
+～ご|～語|～ язык
+なん|何|что?
+そう||так
+あのう||м-м… ну… (замешательство)|p
+えっ||Что? Правда? (удивление)|p
+どうぞ。||Пожалуйста (предлагая что-то)|p
+どうも ありがとう ございます。||Большое спасибо!|p
+そうですか。||Вот как, понятно.|p
+ちがいます。|違います。|Нет, это не так.|p
+あ||Ах! (вспомнил, оплошность)|p
+これから おせわに なります。|これから お世話に なります。|Надеюсь на вашу поддержку (новичок при знакомстве)|p
+こちらこそ よろしく。||Мне тоже очень приятно.|p`,
+3:`ここ||здесь (рядом со мной)
+そこ||там (рядом с собеседником)
+あそこ||вон там (далеко от обоих)
+どこ||где
+こちら||здесь, сюда (вежливо)
+そちら||там, туда (вежливо, у собеседника)
+あちら||вон там, туда (вежливо)
+どちら||где, куда (вежливо)
+きょうしつ|教室|аудитория, класс
+しょくどう|食堂|столовая
+じむしょ|事務所|офис, контора
+かいぎしつ|会議室|зал заседаний
+うけつけ|受付|ресепшен, регистратура
+ロビー||вестибюль, холл
+へや|部屋|комната
+トイレ||туалет
+おてあらい|お手洗い|туалет (вежливо)
+かいだん|階段|лестница
+エレベーター||лифт
+エスカレーター||эскалатор
+じどうはんばいき|自動販売機|торговый автомат
+でんわ|電話|телефон
+くに|国|страна
+かいしゃ|会社|компания, фирма
+うち||дом
+くつ|靴|обувь
+ネクタイ||галстук
+ワイン||вино
+うりば|売り場|отдел (в магазине)
+ちか|地下|подвал, подземный этаж
+－かい (－がい)|－階|… этаж
+なんがい|何階|какой этаж?
+－えん|－円|… иен
+いくら||сколько стоит?
+ひゃく|百|сто
+せん|千|тысяча
+まん|万|десять тысяч
+すみません。||Извините.|p
+どうも。||Спасибо.|p
+いらっしゃいませ。||Добро пожаловать! (в магазине, отеле)|p
+～を みせて ください。|～を 見せて ください。|Покажите, пожалуйста, ～|p
+じゃ||Что ж… (перед решением)|p
+～を ください。||Дайте, пожалуйста, ～|p
+イタリア||Италия
+スイス||Швейцария
+フランス||Франция`,
+4:`おきます|起きます|вставать, просыпаться
+ねます|寝ます|ложиться спать, спать
+はたらきます|働きます|работать
+やすみます|休みます|отдыхать, брать выходной
+べんきょうします|勉強します|заниматься, учиться
+おわります|終わります|заканчивать(ся)
+デパート||универмаг
+ぎんこう|銀行|банк
+ゆうびんきょく|郵便局|почта
+としょかん|図書館|библиотека
+びじゅつかん|美術館|художественный музей
+いま|今|сейчас
+－じ|－時|… часов
+－ふん (－ぷん)|－分|… минут
+はん|半|половина (полчаса)
+なんじ|何時|который час?
+なんぷん|何分|сколько минут?
+ごぜん|午前|до полудня (a.m.)
+ごご|午後|после полудня (p.m.)
+あさ|朝|утро
+ひる|昼|день, полдень
+ばん|晩|вечер
+よる|夜|ночь, поздний вечер
+おととい||позавчера
+きのう||вчера
+きょう||сегодня
+あした||завтра
+あさって||послезавтра
+けさ||сегодня утром
+こんばん|今晩|сегодня вечером
+やすみ|休み|выходной, отдых, перерыв
+ひるやすみ|昼休み|обеденный перерыв
+しけん|試験|экзамен
+かいぎ|会議|собрание, совещание
+えいが|映画|кинофильм
+まいあさ|毎朝|каждое утро
+まいばん|毎晩|каждый вечер
+まいにち|毎日|каждый день
+げつようび|月曜日|понедельник
+かようび|火曜日|вторник
+すいようび|水曜日|среда
+もくようび|木曜日|четверг
+きんようび|金曜日|пятница
+どようび|土曜日|суббота
+にちようび|日曜日|воскресенье
+なんようび|何曜日|какой день недели?
+～から||с ～ (начало)
+～まで||до ～ (конец)
+～と ～||～ и ～ (соединяет существительные)
+たいへんですね。|大変ですね。|Да, ужасно / тяжело вам (сочувствие)|p
+ばんごう|番号|номер
+なんばん|何番|какой номер?
+そちら||у вас (там, где собеседник)
+ニューヨーク||Нью-Йорк
+ペキン||Пекин
+ロサンゼルス||Лос-Анджелес
+ロンドン||Лондон`,
+5:`いきます|行きます|идти, ехать (туда)
+きます|来ます|приходить, приезжать (сюда)
+かえります|帰ります|возвращаться (домой)
+がっこう|学校|школа
+スーパー||супермаркет
+えき|駅|станция, вокзал
+ひこうき|飛行機|самолёт
+ふね|船|корабль
+でんしゃ|電車|электричка, поезд
+ちかてつ|地下鉄|метро
+しんかんせん|新幹線|синкансэн (скоростной поезд)
+バス||автобус
+タクシー||такси
+じてんしゃ|自転車|велосипед
+あるいて|歩いて|пешком
+ひと|人|человек
+ともだち|友達|друг
+かれ|彼|он, бойфренд
+かのじょ|彼女|она, девушка (подруга)
+かぞく|家族|семья
+ひとりで|一人で|в одиночку, один
+せんしゅう|先週|прошлая неделя
+こんしゅう|今週|эта неделя
+らいしゅう|来週|следующая неделя
+せんげつ|先月|прошлый месяц
+こんげつ|今月|этот месяц
+らいげつ|来月|следующий месяц
+きょねん|去年|прошлый год
+ことし||этот год
+らいねん|来年|следующий год
+－ねん|－年|…-й год
+なんねん|何年|какой год?
+－がつ|－月|месяц № … (январь, февраль…)
+なんがつ|何月|какой месяц?
+ついたち|1日|1-е число
+ふつか|2日|2-е число, 2 дня
+みっか|3日|3-е число, 3 дня
+よっか|4日|4-е число, 4 дня
+いつか|5日|5-е число, 5 дней
+むいか|6日|6-е число, 6 дней
+なのか|7日|7-е число, 7 дней
+ようか|8日|8-е число, 8 дней
+ここのか|9日|9-е число, 9 дней
+とおか|10日|10-е число, 10 дней
+じゅうよっか|14日|14-е число, 14 дней
+はつか|20日|20-е число, 20 дней
+にじゅうよっか|24日|24-е число, 24 дня
+－にち|－日|…-е число, … дней
+なんにち|何日|какое число? сколько дней?
+いつ||когда
+たんじょうび|誕生日|день рождения
+そうですね。||Да, не так ли / да, вы правы.|p
+どう いたしまして。||Не за что.|p
+－ばんせん|－番線|платформа (путь) № …|p
+つぎの|次の|следующий|p
+ふつう|普通|обычный поезд (со всеми остановками)|p
+きゅうこう|急行|поезд-экспресс|p
+とっきゅう|特急|скорый поезд|p`,
+6:`たべます|食べます|есть, кушать
+のみます|飲みます|пить
+すいます [たばこを～]|吸います|курить [сигареты]
+みます|見ます|смотреть, видеть
+ききます|聞きます|слушать, слышать
+よみます|読みます|читать
+かきます|書きます|писать; рисовать
+かいます|買います|покупать
+とります [しゃしんを～]|撮ります|фотографировать
+します||делать
+あいます [ともだちに～]|会います|встречаться [с другом]
+ごはん||еда, варёный рис
+あさごはん|朝ごはん|завтрак
+ひるごはん|昼ごはん|обед
+ばんごはん|晩ごはん|ужин
+パン||хлеб
+たまご|卵|яйцо
+にく|肉|мясо
+さかな|魚|рыба
+やさい|野菜|овощи
+くだもの|果物|фрукты
+みず|水|вода
+おちゃ|お茶|чай, зелёный чай
+こうちゃ|紅茶|чёрный чай
+ぎゅうにゅう (ミルク)|牛乳|молоко
+ジュース||сок
+ビール||пиво
+おさけ|お酒|алкоголь, сакэ
+たばこ||сигареты, табак
+てがみ|手紙|письмо
+レポート||доклад, отчёт
+しゃしん|写真|фотография
+ビデオ||видео
+みせ|店|магазин
+にわ|庭|сад
+しゅくだい|宿題|домашнее задание
+テニス||теннис
+サッカー||футбол
+おはなみ|お花見|любование сакурой
+なに|何|что
+いっしょに||вместе
+ちょっと||немного, чуть-чуть
+いつも||всегда
+ときどき|時々|иногда
+それから||потом, затем
+ええ||да
+いいですね。||Отлично! Хорошая идея!|p
+わかりました。||Понятно.|p
+なんですか。|何ですか。|Да? Что такое? (в ответ на обращение)|p
+じゃ、また あした。||Пока, до завтра.|p
+メキシコ||Мексика`,
+7:`きります|切ります|резать
+おくります|送ります|посылать, отправлять
+あげます||дарить, давать
+もらいます||получать
+かします|貸します|давать в долг
+かります|借ります|брать в долг
+おしえます|教えます|преподавать, учить
+ならいます|習います|учиться (у кого-то)
+かけます [でんわを～]|[電話を～]|звонить [по телефону]
+て|手|рука, кисть
+はし||палочки для еды
+スプーン||ложка
+ナイフ||нож
+フォーク||вилка
+はさみ||ножницы
+パソコン||персональный компьютер
+ケータイ||мобильный телефон
+メール||электронное письмо
+ねんがじょう|年賀状|новогодняя открытка
+パンチ||дырокол
+ホッチキス||степлер
+セロテープ||скотч
+けしゴム|消しゴム|ластик
+かみ|紙|бумага
+はな|花|цветы
+シャツ||рубашка
+プレゼント||подарок
+にもつ|荷物|багаж, посылка
+おかね|お金|деньги
+きっぷ|切符|билет (на транспорт)
+クリスマス||Рождество
+ちち|父|(мой) отец
+はは|母|(моя) мать
+おとうさん|お父さん|(чей-то) отец
+おかあさん|お母さん|(чья-то) мать
+もう||уже
+まだ||ещё не
+これから||сейчас, с этого момента
+～、すてきですね。||Как это ～ прекрасно!|p
+いらっしゃい。||Добро пожаловать (гостю).|p
+どうぞ おあがり ください。|どうぞ お上がり ください。|Заходите, пожалуйста.|p
+しつれいします。|失礼します。|Извините за беспокойство (входя).|p
+～は いかがですか。||Не хотите ли ～?|p
+いただきます。||Приятного аппетита (перед едой).|p
+ごちそうさまでした。||Спасибо за угощение (после еды).|p
+スペイン||Испания`,
+8:`ハンサム[な]||красивый (о мужчине)
+きれい[な]||красивый, чистый
+しずか[な]|静か[な]|тихий, спокойный
+にぎやか[な]||оживлённый, шумный
+ゆうめい[な]|有名[な]|знаменитый
+しんせつ[な]|親切[な]|добрый, отзывчивый
+げんき[な]|元気[な]|здоровый, бодрый
+ひま[な]|暇[な]|свободный (о времени)
+べんり[な]|便利[な]|удобный
+すてき[な]||чудесный, изящный
+おおきい|大きい|большой
+ちいさい|小さい|маленький
+あたらしい|新しい|новый
+ふるい|古い|старый (о вещах)
+いい (よい)||хороший
+わるい|悪い|плохой
+あつい|暑い、熱い|жаркий, горячий
+さむい|寒い|холодный (о погоде)
+つめたい|冷たい|холодный (на ощупь)
+むずかしい|難しい|трудный
+やさしい|易しい|лёгкий, простой
+たかい|高い|высокий; дорогой
+やすい|安い|дешёвый
+ひくい|低い|низкий
+おもしろい||интересный
+おいしい||вкусный
+いそがしい|忙しい|занятой
+たのしい|楽しい|весёлый, приятный
+しろい|白い|белый
+くろい|黒い|чёрный
+あかい|赤い|красный
+あおい|青い|синий, голубой
+さくら|桜|сакура
+やま|山|гора
+まち|町|город
+たべもの|食べ物|еда, продукты
+ところ|所|место
+りょう|寮|общежитие
+レストラン||ресторан
+せいかつ|生活|жизнь, быт
+しごと|仕事|работа
+どう||как?
+どんな ～||какой ～? что за ～?
+とても||очень
+あまり||не очень (с отрицанием)
+そして||и, к тому же
+～が、～||～, но ～
+おげんきですか。|お元気ですか。|Как дела? Как поживаете?|p
+そうですね。||Хм, ну да… (поддержание разговора)|p
+もう いっぱい いかがですか。|もう 一杯 いかがですか。|Не хотите ещё чашечку?|p
+いいえ、けっこうです。||Нет, спасибо, достаточно.|p
+もう ～ですね。||Уже ～, не правда ли?|p
+そろそろ しつれいします。|そろそろ 失礼します。|Пожалуй, мне пора.|p
+また いらっしゃって ください。||Приходите ещё.|p
+ふじさん|富士山|гора Фудзи`,
+9:`わかります||понимать
+あります||иметь, есть (в наличии)
+すき[な]|好き[な]|любимый, нравится
+きらい[な]|嫌い[な]|нелюбимый, не нравится
+じょうず[な]|上手[な]|умелый, хорошо умеет
+へた[な]|下手[な]|неумелый, плохо умеет
+のみもの|飲み物|напиток
+りょうり|料理|блюдо, кухня; готовка
+スポーツ||спорт
+やきゅう|野球|бейсбол
+ダンス||танец
+りょこう|旅行|путешествие, поездка
+おんがく|音楽|музыка
+うた|歌|песня
+クラシック||классическая музыка
+ジャズ||джаз
+コンサート||концерт
+カラオケ||караоке
+かぶき|歌舞伎|кабуки
+え|絵|картина, рисунок
+じ|字|буква, знак
+かんじ|漢字|иероглиф
+ひらがな||хирагана
+かたかな||катакана
+ローマじ|ローマ字|латинские буквы
+こまかい おかね|細かい お金|мелочь, мелкие деньги
+チケット||билет (на концерт, в кино)
+じかん|時間|время
+ようじ|用事|дело (время занято)
+やくそく|約束|обещание, договорённость
+アルバイト||подработка
+ごしゅじん|ご主人|(чей-то) муж
+おっと / しゅじん|夫 / 主人|(мой) муж
+おくさん|奥さん|(чья-то) жена
+つま / かない|妻 / 家内|(моя) жена
+こども|子ども|ребёнок
+よく||хорошо (хорошо понимать)
+だいたい||примерно, в основном
+たくさん||много
+すこし|少し|немного, мало
+ぜんぜん|全然|совсем не (с отрицанием)
+はやく|早く、速く|рано; быстро
+～から||потому что ～
+どうして||почему
+かして ください。|貸して ください。|Одолжите, пожалуйста.|p
+いいですよ。||Да, конечно (пожалуйста).|p
+ざんねんです[が]|残念です[が]|Очень жаль, но…|p
+ああ||А-а! (лёгкое удивление)|p
+いっしょに いかがですか。||Не хотите пойти вместе?|p
+～は ちょっと……。||～ немного сложно… (вежливый отказ)|p
+だめですか。||Не получится?|p
+また こんど おねがいします。|また 今度 お願いします。|Давайте в другой раз.|p`,
+10:`あります||быть, находиться (о неодушевлённых)
+います||быть, находиться (об одушевлённых)
+いろいろ[な]||различный, разный
+おとこの ひと|男の 人|мужчина
+おんなの ひと|女の 人|женщина
+おとこの こ|男の 子|мальчик
+おんなの こ|女の 子|девочка
+いぬ|犬|собака
+ねこ|猫|кот, кошка
+パンダ||панда
+ぞう|象|слон
+き|木|дерево, древесина
+もの|物|вещь
+でんち|電池|батарейка
+はこ|箱|коробка, ящик
+スイッチ||выключатель
+れいぞうこ|冷蔵庫|холодильник
+テーブル||стол (обеденный)
+ベッド||кровать
+たな|棚|полка
+ドア||дверь
+まど|窓|окно
+ポスト||почтовый ящик (уличный)
+ビル||здание
+ATM||банкомат
+コンビニ||круглосуточный магазин
+こうえん|公園|парк
+きっさてん|喫茶店|кафе
+～や|～屋|～ магазин, лавка
+のりば|乗り場|остановка, стоянка (такси, транспорта)
+けん|県|префектура
+うえ|上|верх, наверху
+した|下|низ, внизу
+まえ|前|перед, впереди
+うしろ||зад, сзади
+みぎ|右|право, справа
+ひだり|左|лево, слева
+なか|中|в, внутри
+そと|外|снаружи
+となり|隣|рядом, по соседству
+ちかく|近く|близко, поблизости
+あいだ|間|между
+～や ～[など]||～, ～ и так далее
+コーナー||уголок, отдел (в магазине)
+ナンプラー||рыбный соус «Нам пла»
+[どうも] すみません。||Большое спасибо (благодарность, не извинение)|p
+いちばん した|いちばん 下|в самом низу|p`
+};
+
+const KRAW = {
+1:`山|やま・サン|гора
+=山|やま|гора
+=ふじ山|ふじさん|гора Фудзи
+川|かわ・セン|река
+=川|かわ|река
+=山川さん|やまかわさん|г-н / г-жа Ямакава
+田|た・デン|рисовое поле
+=田んぼ|たんぼ|рисовое поле
+=山田さん|やまださん|г-н / г-жа Ямада
+日|ひ・び・ニチ・ニ・ジツ|солнце; день
+=日|ひ|солнце
+=日曜日|にちようび|воскресенье
+=日本|にほん|Япония
+月|つき・ゲツ・ガツ|луна; месяц
+=月|つき|луна
+=月曜日|げつようび|понедельник
+=一月|いちがつ|январь
+=今月|こんげつ|этот месяц
+火|ひ・カ|огонь
+=火|ひ|огонь
+=火曜日|かようび|вторник
+水|みず・スイ|вода
+=水|みず|вода
+=水曜日|すいようび|среда
+木|き・モク|дерево
+=木|き|дерево
+=木曜日|もくようび|четверг
+金|かね・キン|золото; деньги
+=お金|おかね|деньги
+=金|きん|золото
+=金曜日|きんようび|пятница
+土|つち・ド・ト|земля, почва
+=土|つち|земля, почва
+=土曜日|どようび|суббота`,
+2:`一|ひと(つ)・イチ・イッ|один
+=一つ|ひとつ|одна штука
+=一月|いちがつ|январь
+=一日|ついたち|1-е число
+二|ふた(つ)・ニ|два
+=二つ|ふたつ|две штуки
+=二月|にがつ|февраль
+=二日|ふつか|2-е число
+=二人|ふたり|два человека
+三|みっ(つ)・サン|три
+=三つ|みっつ|три штуки
+=三月|さんがつ|март
+=三日|みっか|3-е число
+四|よっ(つ)・よん・よ・シ|четыре
+=四|よん|четыре
+=四つ|よっつ|четыре штуки
+=四月|しがつ|апрель
+=四日|よっか|4-е число
+五|いつ(つ)・ゴ|пять
+=五つ|いつつ|пять штук
+=五月|ごがつ|май
+=五日|いつか|5-е число
+六|むっ(つ)・ロク・ロッ|шесть
+=六つ|むっつ|шесть штук
+=六月|ろくがつ|июнь
+=六日|むいか|6-е число
+七|なな(つ)・シチ|семь
+=七|なな|семь
+=七つ|ななつ|семь штук
+=七月|しちがつ|июль
+=七日|なのか|7-е число
+八|やっ(つ)・ハチ・ハッ|восемь
+=八つ|やっつ|восемь штук
+=八月|はちがつ|август
+=八日|ようか|8-е число
+九|ここの(つ)・キュウ・ク|девять
+=九つ|ここのつ|девять штук
+=九月|くがつ|сентябрь
+=九日|ここのか|9-е число
+十|とお・ジュウ・ジュッ・ジッ|десять
+=十|とお / じゅう|десять
+=十月|じゅうがつ|октябрь
+=十日|とおか|10-е число
+=十分[な]|じゅうぶん[な]|достаточно`,
+3:`百|ヒャク・ビャク・ピャク|сто
+=百|ひゃく|100
+=三百|さんびゃく|300
+=六百|ろっぴゃく|600
+千|ち・セン・ゼン|тысяча
+=千|せん|1 000
+=二千|にせん|2 000
+=三千|さんぜん|3 000
+万|マン・バン|десять тысяч
+=一万|いちまん|10 000
+円|まる・エン|иена; круг
+=円|えん|иена; круг
+=四万円|よんまんえん|40 000 иен
+年|とし・ネン|год; возраст
+=年|とし|год; возраст
+=二千年|にせんねん|2000 год
+上|うえ・あ(がる)・あ(げる)・のぼ(る)・ジョウ|верх, над
+=上|うえ|верх, на, над
+=上がる|あがる|подниматься
+下|した・さ(がる)・さ(げる)・くだ(る)・くだ(さる)・お(りる)・カ・ゲ|низ, под
+=下|した|низ, под
+=下がる|さがる|опускаться
+=上下|じょうげ|верх и низ
+中|なか・チュウ・ジュウ|середина, внутри
+=中|なか|внутри
+=一日中|いちにちじゅう|весь день
+半|ハン|половина
+=半年|はんとし|полгода
+=半分|はんぶん|половина
+分|わ(ける)・わ(かる)・ブン・フン・プン|делить; понимать; минута
+=分ける|わける|делить
+=分かる|わかる|понимать
+=十分|じゅっぷん|10 минут
+=上る|のぼる|подниматься, взбираться|上
+=下げる|さげる|опускать, понижать|下
+=下る|くだる|спускаться (по склону, реке)|下
+=下さる|くださる|давать (мне, вежливо)|下
+=下りる|おりる|спускаться, сходить|下
+=上げる|あげる|поднимать, повышать|上`,
+4:`人|ひと・ジン・ニン|человек
+=人|ひと|человек
+=一人|ひとり|один человек
+=三人|さんにん|три человека
+=日本人|にほんじん|японец
+子|こ・シ|ребёнок
+=子ども|こども|ребёнок
+=女子|じょし|девочка; женский пол
+女|おんな・ジョ|женщина
+=女の人|おんなのひと|женщина
+=女の子|おんなのこ|девочка
+男|おとこ・ダン・ナン|мужчина
+=男の子|おとこのこ|мальчик
+=男女|だんじょ|мужчины и женщины
+目|め・モク|глаз
+=目|め|глаз
+=一日目|いちにちめ|первый день
+口|くち・ぐち・コウ|рот
+=口|くち|рот
+=入口|いりぐち|вход
+耳|みみ・ジ|ухо
+=耳|みみ|ухо
+手|て・シュ|рука, кисть руки
+=手|て|рука
+=上手[な]|じょうず[な]|умелый (особое чтение)
+=下手[な]|へた[な]|неумелый (особое чтение)
+足|あし・た(りる)・ソク|нога
+=足|あし|нога
+=足りる|たりる|хватать, быть достаточным
+力|ちから・リョク・リキ|сила
+=力|ちから|сила`
+};
+
+/* ---------- data ---------- */
+const WORDS = [];
+Object.entries(RAW).forEach(([l, txt]) => {
+  txt.trim().split('\n').forEach((line, i) => {
+    const [k, j, r, t] = line.split('|');
+    const kana = k.trim(), lesson = +l;
+    let type = (t || '').trim();
+    if (!type) {
+      if (/ます/.test(kana) && !/[。]/.test(kana)) type = 'v';
+      else if (lesson === 8 && (/\[な\]$/.test(kana) || /い$/.test(kana) || /\(よい\)$/.test(kana))) type = 'a';
+      else type = 'n';
+    }
+    WORDS.push({ set: 'vocab', id: lesson + '-' + i, l: lesson, k: kana, j: (j || '').trim(), r: r.trim(), t: type });
+  });
+});
+const KWORDS = [];
+Object.entries(KRAW).forEach(([l, txt]) => {
+  let base = '';
+  txt.trim().split('\n').forEach((line, i) => {
+    const isWord = line.startsWith('=');
+    const [j, k, r, b] = line.replace(/^=/, '').split('|').map(s => s.trim());
+    if (!isWord) base = j;
+    KWORDS.push({ set: 'kanji', id: 'k' + l + '-' + i, l: +l, j, k, r, t: isWord ? 'w' : 'K', base: (isWord && b) || base });
+  });
+});
+const ALL = WORDS.concat(KWORDS);
+const byId = Object.fromEntries(ALL.map(w => [w.id, w]));
+const SETS = {
+  vocab: { list: WORDS, lessons: [1,2,3,4,5,6,7,8,9,10], key: 'lessons', glyph: '言葉', title: 'Слова · уроки 1–10', sub: 'Минна но нихонго I' },
+  kanji: { list: KWORDS, lessons: [1,2,3,4], key: 'kl', glyph: '漢字', title: 'Кандзи · уроки 1–4', sub: 'Nihongo Challenge N4–5' }
+};
+
+/* ---------- storage ---------- */
+const store = {
+  get(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+  set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+};
+const S = Object.assign({ set: 'vocab', lessons: [1,2,3,4,5,6,7,8,9,10], kl: [1,2,3,4], mode: 'quiz', dir: 'jr', ask: 'read', kwhat: 'K', n: 20, kanji: true, incKnown: false }, store.get('mnn-settings', {}));
+if (!S.l9) { if (!S.lessons.includes(9)) S.lessons.push(9); S.l9 = 1; store.set('mnn-settings', S); }
+if (!S.l10) { if (!S.lessons.includes(10)) S.lessons.push(10); if (!S.kl.includes(4)) S.kl.push(4); S.l10 = 1; store.set('mnn-settings', S); }
+let MIST = store.get('mnn-mist', {});
+let KNOWN = store.get('mnn-known', {});
+const saveK = () => store.set('mnn-known', KNOWN);
+const saveS = () => store.set('mnn-settings', S);
+const saveM = () => store.set('mnn-mist', MIST);
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+function show(id) { ['home','quiz','cards','result','list','sync'].forEach(s => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
+
+const canSpeak = 'speechSynthesis' in window;
+function speak(w) {
+  if (!canSpeak) return;
+  try {
+    const src = w.t === 'K' ? w.j : w.k.split(' / ')[0];
+    const text = src.replace(/\[.*?\]|[～－]|\(.*?\)/g, '').trim();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function sayText(t) {
+  if (!canSpeak) return;
+  try {
+    const text = t.split(' / ')[0].replace(/[()]/g, '').replace(/\[.*?\]|[～－]/g, '').trim();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]');
+  if (b) { e.stopPropagation(); sayText(b.dataset.say); }
+}, true);
+const speakBtn = () => canSpeak ? `<button class="speak" data-speak aria-label="Произнести">🔊</button>` : '';
+const hasKanji = w => w.j && w.j !== w.k;
+
+/* ---------- how each question kind looks ---------- */
+// vocab: jr (яп→рус), rj (рус→яп); kanji: read, mean, write
+function promptHTML(w, q) {
+  const tag = `<span class="tag">Урок ${w.l}${w.t === 'K' ? ' · кандзи' : ''}</span>`;
+  const big = w.t === 'K' ? 'jp-huge' : 'jp-big';
+  switch (q) {
+    case 'jr': return `${tag}${speakBtn()}<div class="jp-big">${esc(w.k)}</div>${S.kanji && hasKanji(w) ? `<div class="jp-kanji">${esc(w.j)}</div>` : ''}`;
+    case 'rj': return `${tag}<div class="ru-big">${esc(w.r)}</div>`;
+    case 'read': return `${tag}<div class="${big}">${esc(w.j)}</div><div class="q-ask">${w.t === 'K' ? 'Какие чтения?' : 'Как читается?'}</div>`;
+    case 'mean': return `${tag}<div class="${big}">${esc(w.j)}</div><div class="q-ask">Что означает?</div>`;
+    case 'tv': return `${tag}<div class="ru-big">${esc(w.r)}</div><div class="q-ask">Напишите по-японски</div>`;
+    case 'tk': return `${tag}<div class="${big}">${esc(w.j)}</div><div class="q-ask">${w.t === 'K' ? 'Напишите все чтения' : 'Напишите чтение'}</div>`;
+    case 'write': return `${tag}${speakBtn()}<div class="jp-big">${esc(w.k)}</div><div class="q-sub">${esc(w.r)}</div><div class="q-ask">${w.t === 'K' ? 'Какой кандзи?' : 'Как пишется?'}</div>`;
+  }
+}
+const labelKey = (o, q) => (q === 'jr' || q === 'mean') ? o.r : (q === 'write' ? o.j : o.k);
+function optHTML(o, q) {
+  if (q === 'jr' || q === 'mean') return esc(o.r);
+  if (q === 'write') return `<span class="o-big">${esc(o.j)}</span>`;
+  if (q === 'read') return `<span class="o-jp">${esc(o.k)}</span>`;
+  return `<span class="o-jp">${esc(o.k)}</span>${S.kanji && hasKanji(o) ? `<span class="o-kj">${esc(o.j)}</span>` : ''}`;
+}
+const isKata = r => /^[\u30a0-\u30ff]/.test(r);
+function readingsOf(w) {
+  const all = w.k.split('・').map(x => x.trim()).filter(Boolean);
+  return { kun: all.filter(r => !isKata(r)), on: all.filter(isKata) };
+}
+function chipsHTML(w) {
+  const { kun, on } = readingsOf(w);
+  const row = (lab, arr) => arr.length ? `<div class="rrow"><span class="rlab">${lab}</span>${arr.map(r => `<button class="rchip" data-say="${esc(r)}">${esc(r)} <span aria-hidden="true">🔊</span></button>`).join('')}</div>` : '';
+  return `<div class="rchips">${row('кун', kun)}${row('он', on)}</div>`;
+}
+function fullHTML(w) {
+  if (w.t === 'K') {
+    const words = KWORDS.filter(x => x.t === 'w' && x.base === w.j);
+    const ex = words.length ? `<div class="ex">${words.map(x => `<span><b>${esc(x.j)}</b> <button class="rlink" data-say="${esc(x.k)}">${esc(x.k)}</button> — ${esc(x.r)}</span>`).join('')}</div>` : '';
+    return `<div class="jp-huge">${esc(w.j)}</div><div class="ans-ru">${esc(w.r)}</div>${chipsHTML(w)}${ex}`;
+  }
+  const top = hasKanji(w) ? `<div class="${w.t === 'K' ? 'jp-huge' : 'jp-big'}">${esc(w.j)}</div><div class="jp-kanji">${esc(w.k)}</div>` : `<div class="jp-big">${esc(w.k)}</div>`;
+  let ex = '';
+  if (w.t === 'K') {
+    const words = KWORDS.filter(x => x.t === 'w' && x.base === w.j);
+    if (words.length) ex = `<div class="ex">${words.map(x => `<span><b>${esc(x.j)}</b> ${esc(x.k)} — ${esc(x.r)}</span>`).join('')}</div>`;
+  }
+  return `${top}<div class="ans-ru">${esc(w.r)}</div>${ex}`;
+}
+
+/* ---------- home ---------- */
+const cur = () => SETS[S.set];
+const whatOk = w => S.set !== 'kanji' || S.kwhat === 'all' || w.t === S.kwhat;
+const inLessons = w => S[cur().key].includes(w.l) && whatOk(w);
+const curPool = () => cur().list.filter(w => inLessons(w) && (S.incKnown || !KNOWN[w.id]));
+const curKnown = () => cur().list.filter(w => inLessons(w) && KNOWN[w.id]).length;
+const curMist = () => Object.keys(MIST).filter(id => byId[id] && byId[id].set === S.set && whatOk(byId[id]));
+function renderHome() {
+  const c = cur();
+  $('brandGlyph').textContent = c.glyph; $('brandTitle').textContent = c.title; $('brandSub').textContent = c.sub;
+  document.title = c.title;
+  $('lessons').style.gridTemplateColumns = `repeat(${S.set === 'kanji' ? 4 : 5},1fr)`;
+  $('lessons').innerHTML = c.lessons.map(l => {
+    const items = c.list.filter(w => w.l === l);
+    const sub = S.set === 'kanji' ? `${items.filter(w => w.t === 'K').length} кандзи` : `${items.length} сл.`;
+    return `<button class="lesson" data-l="${l}" aria-pressed="${S[c.key].includes(l)}"><b>${l}</b><span>${sub}</span></button>`;
+  }).join('');
+  [['segSet','set'],['segMode','mode'],['segDir','dir'],['segWhat','kwhat'],['segAsk','ask'],['segN','n']].forEach(([el, key]) => {
+    $(el).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v) === String(S[key])));
+  });
+  $('gDir').classList.toggle('hidden', S.set !== 'vocab' || S.mode === 'write');
+  $('modeHint').classList.toggle('hidden', S.mode !== 'write');
+  $('modeHint').innerHTML = S.set === 'vocab'
+    ? 'Видите перевод и пишете слово по-японски. Можно ромадзи, оно само станет каной: kuruma → くるま. Кнопка «あ / ア» рядом с полем переключает хирагану и катакану. Дефис даёт «ー», а n\' — «ん» перед гласной.'
+    : 'Видите кандзи или слово и пишете чтение. Можно ромадзи: yama → やま. Для отдельного кандзи нужно написать все чтения: кун хираганой, он катаканой (ромадзи само превратится в нужную азбуку).';
+  $('gKanji').classList.toggle('hidden', S.set !== 'vocab');
+  $('gAsk').classList.toggle('hidden', S.set !== 'kanji' || S.mode === 'write');
+  $('gWhat').classList.toggle('hidden', S.set !== 'kanji');
+  $('askHint').textContent = {
+    read: 'Видите кандзи или слово, выбираете чтение.',
+    mean: 'Видите кандзи или слово, выбираете перевод.',
+    write: 'Видите чтение и перевод, выбираете, как это пишется.',
+    mix: 'Все три типа вопросов вперемешку.'
+  }[S.ask];
+  $('tKanji').setAttribute('aria-pressed', S.kanji);
+  $('openList').textContent = S.set === 'kanji' ? 'Список кандзи' : 'Список слов';
+  const pool = curPool().length, m = curMist().length;
+  $('start').disabled = pool === 0;
+  $('startMist').disabled = m === 0;
+  $('startMist').textContent = m ? `Работа над ошибками (${m})` : 'Работа над ошибками';
+  $('poolInfo').textContent = !pool ? 'Выберите хотя бы один урок'
+    : S.set === 'kanji' ? (S.kwhat === 'K' ? `${pool} кандзи` : S.kwhat === 'w' ? `${pool} слов с кандзи` : `${curPool().filter(w => w.t === 'K').length} кандзи и ${curPool().filter(w => w.t === 'w').length} слов с ними`) : `В выбранных уроках ${pool} слов и фраз`;
+  const kn = curKnown();
+  $('gKnown').classList.toggle('hidden', !kn);
+  $('tKnown').setAttribute('aria-pressed', S.incKnown);
+  if (kn && !S.incKnown) $('poolInfo').textContent = pool ? `${$('poolInfo').textContent}. Выучено и скрыто: ${kn}` : `Все слова здесь отмечены как выученные (${kn}). Включите «Повторять выученные».`;
+}
+$('lessons').addEventListener('click', e => {
+  const b = e.target.closest('.lesson'); if (!b) return;
+  const l = +b.dataset.l, key = cur().key;
+  S[key] = S[key].includes(l) ? S[key].filter(x => x !== l) : [...S[key], l].sort((a, b) => a - b);
+  saveS(); renderHome();
+});
+$('allL').onclick = () => { S[cur().key] = cur().lessons.slice(); saveS(); renderHome(); };
+$('noneL').onclick = () => { S[cur().key] = []; saveS(); renderHome(); };
+[['segSet','set',v=>v],['segMode','mode',v=>v],['segDir','dir',v=>v],['segWhat','kwhat',v=>v],['segAsk','ask',v=>v],['segN','n',v=>+v]].forEach(([el, key, conv]) => {
+  $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[key] = conv(b.dataset.v); saveS(); renderHome(); });
+});
+$('tKanji').onclick = () => { S.kanji = !S.kanji; saveS(); renderHome(); };
+$('tKnown').onclick = () => { S.incKnown = !S.incKnown; saveS(); renderHome(); };
+document.querySelectorAll('[data-exit]').forEach(b => b.onclick = () => { renderHome(); show('home'); });
+
+/* ---------- session ---------- */
+let sess = null;
+function pickQ() {
+  if (S.mode === 'write') return S.set === 'vocab' ? 'tv' : 'tk';
+  if (S.set === 'vocab') return S.dir === 'mix' ? (Math.random() < .5 ? 'jr' : 'rj') : S.dir;
+  return S.ask === 'mix' ? ['read','mean','write'][Math.floor(Math.random() * 3)] : S.ask;
+}
+function startSession(list) {
+  if (S.mode === 'write') list = list.filter(typeable);
+  const items = list.map(w => ({ w, q: pickQ() }));
+  sess = { items, i: 0, right: 0, wrong: [], mode: S.mode, total: items.length };
+  if (S.mode !== 'cards') { show('quiz'); renderQ(); } else { show('cards'); renderC(); }
+}
+$('start').onclick = () => {
+  let pool = shuffle(curPool());
+  if (S.n) pool = pool.slice(0, S.n);
+  startSession(pool);
+};
+$('startMist').onclick = () => {
+  let pool = shuffle(curMist().map(id => byId[id]));
+  if (S.n) pool = pool.slice(0, S.n);
+  startSession(pool);
+};
+function markWrong(w) { MIST[w.id] = 2; saveM(); if (!sess.wrong.includes(w)) sess.wrong.push(w); }
+function markRight(w) { if (MIST[w.id]) { MIST[w.id]--; if (MIST[w.id] <= 0) delete MIST[w.id]; saveM(); } }
+
+/* ---------- quiz ---------- */
+function distractors(w, q) {
+  const label = x => labelKey(x, q);
+  const seen = new Set([label(w)]);
+  const pick = [];
+  const same = ALL.filter(x => x.set === w.set);
+  const tiers = [
+    same.filter(x => x.t === w.t && x.l === w.l),
+    same.filter(x => x.t === w.t && S[SETS[w.set].key].includes(x.l)),
+    same.filter(x => x.t === w.t),
+    same
+  ];
+  for (const tier of tiers) {
+    for (const x of shuffle(tier)) {
+      if (pick.length >= 3) break;
+      if (x === w || seen.has(label(x))) continue;
+      seen.add(label(x)); pick.push(x);
+    }
+    if (pick.length >= 3) break;
+  }
+  return pick;
+}
+function renderQ() {
+  const it = sess.items[sess.i], w = it.w;
+  $('qBar').style.width = (sess.i / sess.total * 100) + '%';
+  $('qCount').textContent = `${sess.i + 1} / ${sess.total}`;
+  $('qFeed').innerHTML = '';
+  $('qNext').classList.add('hidden');
+  $('qCard').innerHTML = promptHTML(w, it.q);
+  if (it.q === 'tv' || it.q === 'tk') {
+    typedDone = false; kataMode = false;
+    $('qOpts').className = 'typebox';
+    if (it.q === 'tk' && w.t === 'K') {
+      const { kun, on } = readingsOf(w);
+      const field = (kind, n) => Array.from({ length: n }, (_, i) => `<input class="tinput rin" data-kind="${kind}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ja" enterkeyhint="next" placeholder="${kind === 'kun' ? 'кун' : 'он'} ${i + 1}" aria-label="${kind === 'kun' ? 'Кун-чтение' : 'Он-чтение'} ${i + 1}">`).join('');
+      const grp = (kind, n, title) => n ? `<div class="rgroup"><div class="rhead">${title} · ${n}</div><div class="rfields">${field(kind, n)}</div></div>` : '';
+      $('qOpts').innerHTML = grp('kun', kun.length, 'Кун, японское чтение, хираганой') + grp('on', on.length, 'Он, китайское чтение, катаканой') +
+        `<div class="tbtns"><button class="btn ghost" id="tSkip">Не знаю</button><button class="btn" id="tCheck">Проверить</button></div>`;
+      setTimeout(() => { try { $('qOpts').querySelector('.tinput').focus({ preventScroll: true }); } catch (e) {} }, 60);
+      return;
+    }
+    $('qOpts').innerHTML = `<div class="trow"><input class="tinput" id="tIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ja" enterkeyhint="done" placeholder="ромадзи или кана" aria-label="Ваш ответ"><button class="kana-sw" id="tSw" aria-pressed="false" aria-label="Переключить хирагану и катакану"><b>あ</b><small>хирагана</small></button></div><div class="tbtns"><button class="btn ghost" id="tSkip">Не знаю</button><button class="btn" id="tCheck">Проверить</button></div>`;
+    setTimeout(() => { try { $('tIn').focus({ preventScroll: true }); } catch (e) {} }, 60);
+    return;
+  }
+  const opts = shuffle([w, ...distractors(w, it.q)]);
+  $('qOpts').className = 'options' + (it.q === 'write' ? ' grid2' : '');
+  $('qOpts').innerHTML = opts.map(o => `<button class="opt" data-id="${o.id}">${optHTML(o, it.q)}</button>`).join('');
+}
+$('qCard').addEventListener('click', e => { if (e.target.closest('[data-speak]')) speak(sess.items[sess.i].w); });
+$('qFeed').addEventListener('click', e => {
+  if (e.target.closest('[data-speak]')) { speak(sess.items[sess.i].w); return; }
+  if (e.target.closest('#tOverride') && sess.override) {
+    const { w, prev } = sess.override;
+    sess.right++;
+    sess.wrong = sess.wrong.filter(x => x !== w);
+    if (prev === undefined) delete MIST[w.id]; else MIST[w.id] = prev;
+    saveM(); sess.override = null; nextQ();
+  }
+});
+$('qOpts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  const it = sess.items[sess.i], w = it.w;
+  const ok = b.dataset.id === w.id;
+  $('qOpts').querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.id === w.id) x.classList.add('ok'); });
+  if (ok) {
+    sess.right++; markRight(w);
+    if (it.q !== 'jr' && it.q !== 'mean') speak(w);
+    setTimeout(nextQ, 850);
+  } else {
+    b.classList.add('bad'); markWrong(w);
+    $('qFeed').innerHTML = `<div class="feedback">${speakBtn()}${fullHTML(w)}</div>`;
+    $('qNext').classList.remove('hidden');
+    $('qNext').focus({ preventScroll: true });
+  }
+});
+$('qNext').onclick = nextQ;
+function nextQ() {
+  if (!sess || $('quiz').classList.contains('hidden')) return;
+  sess.i++;
+  if (sess.i >= sess.items.length) finish(); else renderQ();
+}
+
+/* ---------- typing ---------- */
+const RK = {};
+'a:あ i:い u:う e:え o:お ka:か ki:き ku:く ke:け ko:こ ga:が gi:ぎ gu:ぐ ge:げ go:ご sa:さ si:し shi:し su:す se:せ so:そ za:ざ zi:じ ji:じ zu:ず ze:ぜ zo:ぞ ta:た ti:ち chi:ち tu:つ tsu:つ te:て to:と da:だ di:ぢ du:づ de:で do:ど na:な ni:に nu:ぬ ne:ね no:の ha:は hi:ひ fu:ふ hu:ふ he:へ ho:ほ ba:ば bi:び bu:ぶ be:べ bo:ぼ pa:ぱ pi:ぴ pu:ぷ pe:ぺ po:ぽ ma:ま mi:み mu:む me:め mo:も ya:や yu:ゆ yo:よ ra:ら ri:り ru:る re:れ ro:ろ wa:わ wo:を xa:ぁ xi:ぃ xu:ぅ xe:ぇ xo:ぉ la:ぁ li:ぃ lu:ぅ le:ぇ lo:ぉ xya:ゃ xyu:ゅ xyo:ょ xtu:っ ltu:っ fa:ふぁ fi:ふぃ fe:ふぇ fo:ふぉ she:しぇ je:じぇ che:ちぇ thi:てぃ dhi:でぃ'
+  .split(' ').forEach(p => { const [r, k] = p.split(':'); RK[r] = k; });
+[['k','き'],['g','ぎ'],['n','に'],['h','ひ'],['b','び'],['p','ぴ'],['m','み'],['r','り']].forEach(([c, k]) => { RK[c+'ya'] = k+'ゃ'; RK[c+'yu'] = k+'ゅ'; RK[c+'yo'] = k+'ょ'; });
+[['sh','し'],['sy','し'],['ch','ち'],['ty','ち'],['cy','ち'],['j','じ'],['jy','じ'],['zy','じ']].forEach(([c, k]) => { RK[c+'a'] = k+'ゃ'; RK[c+'u'] = k+'ゅ'; RK[c+'o'] = k+'ょ'; });
+const PREF = new Set();
+Object.keys(RK).forEach(r => { for (let i = 1; i < r.length; i++) PREF.add(r.slice(0, i)); });
+function toKana(s, final, kata) {
+  const K = x => kata ? toKata(x) : x;
+  const low = s.toLowerCase();
+  let out = '', i = 0;
+  while (i < low.length) {
+    const c = low[i], n1 = low[i + 1];
+    if (!/[a-z'\-]/.test(c)) { out += s[i]; i++; continue; }
+    if (c === '-') { out += 'ー'; i++; continue; }
+    if (c === "'") { i++; continue; }
+    if (c === 'n') {
+      if (n1 === undefined) { out += final ? K('ん') : 'n'; i++; continue; }
+      if (n1 === "'") { out += K('ん'); i += 2; continue; }
+      if (n1 === 'n') {
+        const n2 = low[i + 2];
+        if (n2 === undefined && !final) { out += s.slice(i); break; }
+        out += K('ん'); i += /[aiueoy]/.test(n2 || '') ? 1 : 2; continue;
+      }
+      if (!/[aiueoy]/.test(n1)) { out += K('ん'); i++; continue; }
+    }
+    if (c === n1 && /[bcdfghjklmpqrstvwxz]/.test(c)) { out += K('っ'); i++; continue; }
+    if (c === 't' && n1 === 'c') { out += K('っ'); i++; continue; }
+    let hitLen = 0;
+    for (const L of [3, 2, 1]) { const seg = low.substr(i, L); if (seg.length === L && RK[seg]) { out += K(RK[seg]); hitLen = L; break; } }
+    if (hitLen) { i += hitLen; continue; }
+    if (!final && PREF.has(low.slice(i))) { out += s.slice(i); break; }
+    out += s[i]; i++;
+  }
+  return out;
+}
+const VOWEL = {};
+[['あ','あかさたなはまやらわがざだばぱぁゃ'],['い','いきしちにひみりぎじぢびぴぃ'],['う','うくすつぬふむゆるぐずづぶぷぅゅ'],['え','えけせてねへめれげぜでべぺぇ'],['お','おこそとのほもよろをごぞどぼぽぉょ']]
+  .forEach(([v, row]) => [...row].forEach(ch => VOWEL[ch] = v));
+function fold(s) {
+  s = s.replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  let t = '';
+  for (const ch of s) t += (ch === 'ー' && t) ? (VOWEL[t[t.length - 1]] || '') : ch;
+  t = t.replace(/[^\u3041-\u3096]/g, '')
+    .replace(/は/g, 'わ').replace(/を/g, 'お').replace(/ぢ/g, 'じ').replace(/づ/g, 'ず');
+  return t.replace(/(.)う/g, (m, a) => VOWEL[a] === 'お' ? a + 'お' : m)
+          .replace(/(.)い/g, (m, a) => VOWEL[a] === 'え' ? a + 'え' : m);
+}
+function variants(src) {
+  const res = [];
+  src.split(/\s\/\s|・/).flatMap(p => /\[/.test(p) ? [p.replace(/\[.*?\]/g, ''), p.replace(/[\[\]]/g, '')] : [p]).forEach(p => {
+    p = p.trim();
+    const m = p.match(/^(.*?)(\s?)\((.+)\)\s*$/);
+    if (m) { if (m[2]) res.push(m[1], m[3]); else res.push(m[1], m[1] + m[3]); }
+    else res.push(p);
+  });
+  return res.map(fold).filter(Boolean);
+}
+const typeable = w => !/[A-Za-z]/.test(w.k);
+const normR = r => r.toLowerCase().replace(/[?!.…]/g, '').trim();
+function isRight(ans, w) {
+  const strip = s => s.replace(/\[.*?\]/g, '').replace(/[\s～－。、?？!！()]/g, '');
+  if (w.j && strip(ans) && strip(ans) === strip(w.j)) return true;
+  const a = fold(ans);
+  if (!a) return false;
+  const pool = ALL.filter(x => x === w || (x.set === w.set && x.t === w.t && normR(x.r) === normR(w.r)));
+  return pool.some(x => variants(x.k).includes(a));
+}
+let typedDone = false, composing = false, kataMode = false;
+const toKata = s => s.replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+function checkMulti(skip) {
+  const it = sess.items[sess.i], w = it.w;
+  const inputs = [...$('qOpts').querySelectorAll('.rin')];
+  if (!skip && inputs.every(x => !x.value.trim())) { inputs[0].focus(); return; }
+  typedDone = true;
+  const { kun, on } = readingsOf(w);
+  let allOk = !skip;
+  [['kun', kun], ['on', on]].forEach(([kind, list]) => {
+    const left = list.map(r => r.includes('(') ? [fold(r.replace(/[()]/g, ''))] : variants(r));
+    inputs.filter(x => x.dataset.kind === kind).forEach(inp => {
+      let v = toKana(inp.value.trim(), true);
+      if (kind === 'on') v = toKata(v);
+      inp.value = v; inp.readOnly = true;
+      const f = fold(v);
+      const idx = f ? left.findIndex(vs => vs && vs.includes(f)) : -1;
+      if (!skip && idx >= 0) { left[idx] = null; inp.classList.add('ok'); }
+      else { inp.classList.add('bad'); allOk = false; }
+    });
+  });
+  $('tCheck').disabled = true; $('tSkip').disabled = true;
+  finishTyped(w, allOk, skip, 3000);
+}
+function finishTyped(w, ok, skip, delay) {
+  if (ok) {
+    sess.right++; markRight(w); speak(w);
+    const note = sess.scriptNote ? `<div class="snote">${esc(sess.scriptNote)}</div>` : '';
+    sess.scriptNote = '';
+    $('qFeed').innerHTML = `<div class="feedback">${speakBtn()}${fullHTML(w)}${note}</div>`;
+    setTimeout(nextQ, note ? delay + 1200 : delay);
+  } else {
+    const prev = MIST[w.id];
+    markWrong(w);
+    sess.override = skip ? null : { w, prev };
+    $('qFeed').innerHTML = `<div class="feedback">${speakBtn()}${fullHTML(w)}</div>${skip ? '' : '<button class="link override" id="tOverride">Я ответила верно, засчитать</button>'}`;
+    $('qNext').classList.remove('hidden');
+  }
+}
+function checkTyped(skip) {
+  if (typedDone) return;
+  if ($('qOpts').querySelector('.rin')) return checkMulti(skip);
+  const it = sess.items[sess.i], w = it.w, inp = $('tIn');
+  const raw = inp.value.trim();
+  if (!skip && !raw) { inp.focus(); return; }
+  typedDone = true;
+  const ans = toKana(raw, true, kataMode);
+  inp.value = ans; inp.readOnly = true;
+  const ok = !skip && isRight(ans, w);
+  const tgt = w.k.split(' / ')[0];
+  const hasKata = t => /[\u30a1-\u30f6]/.test(t), hasHira = t => /[\u3041-\u3096]/.test(t);
+  sess.scriptNote = ok && hasKata(tgt) && !hasKata(ans) ? `Засчитано, но пишется катаканой: ${tgt}`
+    : ok && !hasKata(tgt) && hasHira(tgt) && hasKata(ans) && !hasHira(ans) ? `Засчитано, но пишется хираганой: ${tgt}` : '';
+  inp.classList.add(ok ? 'ok' : 'bad');
+  $('tCheck').disabled = true; $('tSkip').disabled = true;
+  if (ok) {
+    sess.right++; markRight(w); speak(w);
+    $('qFeed').innerHTML = `<div class="feedback">${speakBtn()}${fullHTML(w)}</div>`;
+    setTimeout(nextQ, w.t === 'K' ? 2200 : 1500);
+  } else {
+    const prev = MIST[w.id];
+    markWrong(w);
+    sess.override = skip ? null : { w, prev };
+    $('qFeed').innerHTML = `<div class="feedback">${speakBtn()}${fullHTML(w)}</div>${skip ? '' : '<button class="link override" id="tOverride">Я ответила верно, засчитать</button>'}`;
+    $('qNext').classList.remove('hidden');
+  }
+}
+$('qOpts').addEventListener('pointerdown', e => { if (e.target.closest('#tSw')) e.preventDefault(); });
+$('qOpts').addEventListener('click', e => {
+  const sw = e.target.closest('#tSw');
+  if (sw) {
+    if (typedDone) return;
+    kataMode = !kataMode;
+    sw.setAttribute('aria-pressed', kataMode);
+    sw.innerHTML = kataMode ? '<b>ア</b><small>катакана</small>' : '<b>あ</b><small>хирагана</small>';
+    const inp = $('tIn'); inp.value = toKana(inp.value, false, kataMode); inp.focus({ preventScroll: true });
+    return;
+  }
+  if (e.target.closest('#tCheck')) checkTyped(false);
+  else if (e.target.closest('#tSkip')) checkTyped(true);
+});
+$('qOpts').addEventListener('compositionstart', () => composing = true);
+$('qOpts').addEventListener('compositionend', () => composing = false);
+$('qOpts').addEventListener('input', e => {
+  if (!e.target.classList.contains('tinput') || composing || e.target.readOnly) return;
+  const v = e.target.value;
+  let k = toKana(v, false, kataMode && e.target.id === 'tIn');
+  if (e.target.dataset.kind === 'on') k = toKata(k);
+  if (k !== v) { e.target.value = k; try { e.target.setSelectionRange(k.length, k.length); } catch (er) {} }
+});
+$('qOpts').addEventListener('keydown', e => {
+  if (!e.target.classList.contains('tinput') || e.key !== 'Enter' || composing) return;
+  e.preventDefault();
+  if (!typedDone && e.target.classList.contains('rin')) {
+    const all = [...$('qOpts').querySelectorAll('.rin')];
+    const next = all.slice(all.indexOf(e.target) + 1).find(x => !x.value.trim()) || all.find(x => !x.value.trim() && x !== e.target);
+    if (next) { next.focus(); return; }
+  }
+  if (!typedDone) checkTyped(false);
+  else if (!$('qNext').classList.contains('hidden')) nextQ();
+});
+
+/* ---------- cards ---------- */
+let flipped = false;
+function renderC() {
+  flipped = false;
+  const it = sess.items[sess.i];
+  $('cBar').style.width = (sess.i / sess.items.length * 100) + '%';
+  $('cCount').textContent = `${sess.i + 1} / ${sess.items.length}`;
+  $('cBtns').classList.add('hidden');
+  $('cCard').innerHTML = `${promptHTML(it.w, it.q)}<div class="flip-hint">Нажмите, чтобы увидеть ответ</div>`;
+}
+function flipC() {
+  if (flipped) return;
+  flipped = true;
+  const it = sess.items[sess.i], w = it.w;
+  $('cCard').querySelector('.flip-hint').outerHTML = `<div class="answer">${fullHTML(w)}</div>`;
+  $('cCard').querySelectorAll('.q-ask').forEach(x => x.remove());
+  if (canSpeak && !$('cCard').querySelector('[data-speak]')) $('cCard').insertAdjacentHTML('beforeend', speakBtn());
+  if (it.q !== 'jr' && it.q !== 'mean') speak(w);
+  $('cBtns').classList.remove('hidden');
+}
+$('cCard').addEventListener('click', e => {
+  if (e.target.closest('[data-speak]')) { speak(sess.items[sess.i].w); return; }
+  flipC();
+});
+$('cCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipC(); } });
+$('cYes').onclick = () => {
+  const it = sess.items[sess.i];
+  if (!it.again) sess.right++;
+  markRight(it.w); nextC();
+};
+$('cNo').onclick = () => {
+  const it = sess.items[sess.i];
+  markWrong(it.w);
+  const pos = Math.min(sess.i + 4, sess.items.length);
+  sess.items.splice(pos, 0, { w: it.w, q: it.q, again: true });
+  nextC();
+};
+function nextC() {
+  sess.i++;
+  if (sess.i >= sess.items.length) finish(); else renderC();
+}
+
+/* ---------- result ---------- */
+function finish() {
+  const pct = Math.round(sess.right / sess.total * 100);
+  $('rNum').textContent = pct + '%';
+  $('rText').textContent = sess.mode !== 'cards'
+    ? `Верно ${sess.right} из ${sess.total}`
+    : `С первого раза вспомнили ${sess.right} из ${sess.total}`;
+  $('rList').innerHTML = sess.wrong.length
+    ? `<ul class="mist">${sess.wrong.map(w => {
+        const main = w.set === 'kanji' ? w.j : w.k;
+        const second = w.set === 'kanji' ? w.k : (hasKanji(w) ? w.j : '');
+        return `<li><span><span class="jp">${esc(main)}</span>${second ? `<span class="kj">${esc(second)}</span>` : ''}</span><span class="ru">${esc(w.r)}</span></li>`;
+      }).join('')}</ul>`
+    : `<p class="hint" style="margin-bottom:20px">Ни одной ошибки.</p>`;
+  $('rAgain').classList.toggle('hidden', !sess.wrong.length);
+  show('result');
+}
+$('rAgain').onclick = () => startSession(shuffle(sess.wrong));
+$('rHome').onclick = () => { renderHome(); show('home'); };
+
+/* ---------- list ---------- */
+let listL = 0, listF = 'all';
+const norm = s => s.toLowerCase().replace(/ё/g, 'е');
+const hit = (w, q) => !q || norm(w.k + ' ' + w.j + ' ' + w.r).includes(q);
+const pass = w => listF === 'all' || (listF === 'known') === !!KNOWN[w.id];
+const dot = w => MIST[w.id] ? '<i class="mdot" aria-label="в ошибках"></i>' : '';
+const kbtn = w => `<button class="kbtn" data-known="${w.id}" aria-pressed="${!!KNOWN[w.id]}" aria-label="${KNOWN[w.id] ? 'Вернуть в изучение' : 'Отметить как выученное'}">✓</button>`;
+const kcls = w => KNOWN[w.id] ? ' known' : '';
+function renderList() {
+  const c = cur();
+  $('lTabs').innerHTML = [0, ...c.lessons].map(l => `<button data-l="${l}" aria-pressed="${l === listL}">${l ? 'Урок ' + l : 'Все'}</button>`).join('');
+  $('lFilter').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === listF));
+  const q = norm($('lSearch').value.trim());
+  let html = '';
+  for (const l of c.lessons) {
+    if (listL && l !== listL) continue;
+    let part = '';
+    if (S.set === 'vocab') {
+      part = WORDS.filter(w => w.l === l && hit(w, q) && pass(w)).map(w =>
+        `<div class="lrow${kcls(w)}" data-id="${w.id}"><span class="lmain">${dot(w)}<span class="jp">${esc(w.k)}</span>${hasKanji(w) ? `<span class="kj">${esc(w.j)}</span>` : ''}</span><span class="ru">${esc(w.r)}</span>${kbtn(w)}</div>`).join('');
+      if (part) part = `<div class="lgroup">${part}</div>`;
+    } else {
+      part = KWORDS.filter(k => k.l === l && k.t === 'K').map(k => {
+        const all = KWORDS.filter(x => x.t === 'w' && x.base === k.j);
+        if (q && !hit(k, q) && !all.some(x => hit(x, q))) return '';
+        const words = all.filter(pass);
+        if (!pass(k) && !words.length) return '';
+        return `<div class="kblock">
+          <div class="khead lrow${kcls(k)}" data-id="${k.id}"><span class="kbig">${esc(k.j)}</span><span class="kinfo"><span class="kread">${dot(k)}</span>${chipsHTML(k)}<span class="kmean">${esc(k.r)}</span></span>${kbtn(k)}</div>
+          ${words.map(x => `<div class="lrow${kcls(x)}" data-id="${x.id}"><span class="lmain">${dot(x)}<span class="jp">${esc(x.j)}</span><span class="kj">${esc(x.k)}</span></span><span class="ru">${esc(x.r)}</span>${kbtn(x)}</div>`).join('')}
+        </div>`;
+      }).join('');
+    }
+    if (part) html += `<h2 class="lhead">Урок ${l}</h2>${part}`;
+  }
+  const empty = listF === 'known' && !q ? 'Пока ничего не отмечено как выученное. Отметить можно галочкой во вкладке «Все» или «Учу».' : 'Ничего не нашлось. Попробуйте другое слово или вкладку «Все».';
+  $('lBody').innerHTML = html || `<p class="hint">${empty}</p>`;
+}
+$('openList').onclick = () => { listL = 0; listF = 'all'; $('lSearch').value = ''; renderList(); show('list'); };
+$('lTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; listL = +b.dataset.l; renderList(); });
+$('lFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; listF = b.dataset.v; renderList(); });
+$('lSearch').addEventListener('input', renderList);
+$('lBody').addEventListener('click', e => {
+  const k = e.target.closest('[data-known]');
+  if (k) {
+    const id = k.dataset.known;
+    if (KNOWN[id]) delete KNOWN[id]; else { KNOWN[id] = 1; if (MIST[id]) { delete MIST[id]; saveM(); } }
+    saveK();
+    if (listF === 'all') {
+      const row = k.closest('.lrow'); row.classList.toggle('known', !!KNOWN[id]);
+      k.setAttribute('aria-pressed', !!KNOWN[id]);
+      const d = row.querySelector('.mdot'); if (d && !MIST[id]) d.remove();
+    } else renderList();
+    return;
+  }
+  const r = e.target.closest('[data-id]'); if (r) speak(byId[r.dataset.id]);
+});
+
+/* ---------- progress transfer ---------- */
+function syncCode() {
+  const json = JSON.stringify({ s: S, m: MIST, k: KNOWN });
+  return 'MNN1:' + btoa(unescape(encodeURIComponent(json)));
+}
+$('openSync').onclick = () => {
+  $('syncOut').value = syncCode();
+  $('syncOutMsg').textContent = `Выучено: ${Object.keys(KNOWN).length}, в ошибках: ${Object.keys(MIST).length}`;
+  $('syncIn').value = ''; $('syncInMsg').textContent = '';
+  show('sync');
+};
+$('syncCopy').onclick = async () => {
+  const box = $('syncOut');
+  try { await navigator.clipboard.writeText(box.value); $('syncOutMsg').textContent = 'Код скопирован.'; }
+  catch (e) {
+    box.focus(); box.select(); box.setSelectionRange(0, box.value.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch (er) {}
+    $('syncOutMsg').textContent = ok ? 'Код скопирован.' : 'Код выделен: нажмите и удерживайте, затем «Копировать».';
+  }
+};
+$('syncLoad').onclick = () => {
+  const raw = $('syncIn').value.trim().replace(/\s+/g, '');
+  let data;
+  try {
+    if (!raw.startsWith('MNN1:')) throw 0;
+    data = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));
+    if (!data || typeof data !== 'object') throw 0;
+  } catch (e) { $('syncInMsg').textContent = 'Код не распознан. Скопируйте его целиком, он начинается с MNN1:'; return; }
+  const k = data.k || {}, m = data.m || {};
+  let addK = 0, addM = 0;
+  Object.keys(k).forEach(id => { if (byId[id] && !KNOWN[id]) { KNOWN[id] = 1; addK++; } });
+  Object.keys(m).forEach(id => { if (byId[id] && !KNOWN[id] && !MIST[id]) { MIST[id] = m[id]; addM++; } });
+  Object.keys(KNOWN).forEach(id => { if (MIST[id]) delete MIST[id]; });
+  if (data.s && typeof data.s === 'object') {
+    ['set','mode','dir','ask','kwhat','n','kanji','incKnown'].forEach(key => { if (key in data.s) S[key] = data.s[key]; });
+    ['lessons','kl'].forEach(key => { if (Array.isArray(data.s[key])) S[key] = data.s[key].filter(x => SETS[key === 'kl' ? 'kanji' : 'vocab'].lessons.includes(x)); });
+  }
+  saveK(); saveM(); saveS();
+  $('syncInMsg').textContent = `Готово: добавлено выученных ${addK}, ошибок ${addM}.`;
+  $('syncOut').value = syncCode();
+};
+
+renderHome();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
