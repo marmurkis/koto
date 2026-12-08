@@ -167,6 +167,18 @@ body.has-tabbar .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
 .hub-body .hub-sample{font-family:var(--jp);color:var(--ink)}
 .hub-body .hub-meta{font-size:12px}
 .hub-go{flex:none;font-size:26px;color:var(--muted)}
+.cblock{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.chead{align-items:center;justify-content:flex-start;gap:12px;border-bottom:0}
+.cblock.open .chead{border-bottom:1px solid var(--line)}
+.ckj{flex:none;min-width:52px;text-align:center;font-family:var(--jp);font-weight:700;font-size:30px;color:var(--accent)}
+.cinfo{flex:1;display:grid;gap:2px}
+.cinfo b{font-size:15px}
+.cinfo b span{font-family:var(--jp)}
+.cinfo b i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.cinfo>span{font-size:13px;color:var(--muted)}
+.lrow.known .cinfo,.lrow.known .ckj{opacity:.45}
+.chev{flex:none;font-size:22px;color:var(--muted);transition:transform .15s}
+.cblock.open .chev{transform:rotate(90deg)}
 .seg-set button{font-size:16px;padding:12px 4px}
 .lesson.cnt b{font-family:var(--jp);font-size:20px}
 .lesson.cnt span{font-family:var(--jp);font-size:11px;white-space:nowrap}
@@ -266,11 +278,12 @@ body.has-tabbar .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)
   </div>
 
   <div class="group hidden" id="gCAsk">
-    <h2>Что показывать</h2>
+    <h2>Что тренировать</h2>
     <div class="seg" id="segCAsk">
-      <button data-v="cr">С суффиксом</button>
-      <button data-v="cg">Без суффикса</button>
-      <button data-v="mix">Вперемешку</button>
+      <button data-v="cm">Смысл</button>
+      <button data-v="cr">Чтение</button>
+      <button data-v="cg">Подбор</button>
+      <button data-v="mix">Всё</button>
     </div>
     <p class="hint" id="caskHint" style="text-align:left;margin-top:8px"></p>
   </div>
@@ -1137,58 +1150,58 @@ Object.entries(KRAW).forEach(([l, txt]) => {
 });
 /* counters: readings for 1–10, then «сколько» */
 const COUNTERS = [
-  { key: 'tsu', kj: 'つ', kana: 'つ', name: 'штуки', base: null, f: 'ひとつ ふたつ みっつ よっつ いつつ むっつ ななつ やっつ ここのつ とお', q: 'いくつ', qj: 'いくつ', qr: 'Сколько штук?',
+  { key: 'tsu', mean: 'штуки: яблоки, яйца, коробки (до 10)', ex: 'яблоки, яйца, коробки, вопросы', kj: 'つ', kana: 'つ', name: 'штуки', base: null, f: 'ひとつ ふたつ みっつ よっつ いつつ むっつ ななつ やっつ ここのつ とお', q: 'いくつ', qj: 'いくつ', qr: 'Сколько штук?',
     nouns: [['яблоко','яблока','яблок'], ['мандарин','мандарина','мандаринов'], ['апельсин','апельсина','апельсинов'], ['помидор','помидора','помидоров'], ['бутерброд','бутерброда','бутербродов'], ['яйцо','яйца','яиц'], ['коробка','коробки','коробок'], ['сумка','сумки','сумок'], ['вопрос','вопроса','вопросов']],
     tip: 'Японский счёт до 10 для вещей без особого счётного слова. 10 — просто とお, без つ.' },
-  { key: 'nin', kj: '人', kana: 'にん', name: 'люди', base: ['にん'], f: 'ひとり ふたり さんにん よにん ごにん ろくにん しちにん / ななにん はちにん きゅうにん じゅうにん', q: 'なんにん', qj: '何人', qr: 'Сколько человек?',
+  { key: 'nin', mean: 'люди', ex: 'люди, студенты, дети', kj: '人', kana: 'にん', name: 'люди', base: ['にん'], f: 'ひとり ふたり さんにん よにん ごにん ろくにん しちにん / ななにん はちにん きゅうにん じゅうにん', q: 'なんにん', qj: '何人', qr: 'Сколько человек?',
     nouns: [['человек','человека','человек'], ['студент','студента','студентов'], ['ребёнок','ребёнка','детей'], ['друг','друга','друзей'], ['учитель','учителя','учителей'], ['сотрудник','сотрудника','сотрудников'], ['брат','брата','братьев'], ['сестра','сестры','сестёр']],
     tip: '1 и 2 — особые: ひとり, ふたり. 4 — よにん, не よんにん.' },
-  { key: 'dai', kj: '台', kana: 'だい', name: 'машины, техника', base: ['だい','たい'], f: 'いちだい にだい さんだい よんだい ごだい ろくだい ななだい はちだい きゅうだい じゅうだい', q: 'なんだい', qj: '何台', qr: 'Сколько машин?',
+  { key: 'dai', mean: 'машины и техника: компьютеры, планшеты', ex: 'машины, компьютеры, планшеты, велосипеды', kj: '台', kana: 'だい', name: 'машины, техника', base: ['だい','たい'], f: 'いちだい にだい さんだい よんだい ごだい ろくだい ななだい はちだい きゅうだい じゅうだい', q: 'なんだい', qj: '何台', qr: 'Сколько машин?',
     nouns: [['машина','машины','машин'], ['компьютер','компьютера','компьютеров'], ['ноутбук','ноутбука','ноутбуков'], ['планшет','планшета','планшетов'], ['смартфон','смартфона','смартфонов'], ['велосипед','велосипеда','велосипедов'], ['телевизор','телевизора','телевизоров'], ['холодильник','холодильника','холодильников'], ['фотоаппарат','фотоаппарата','фотоаппаратов']],
     tip: 'Звуки не меняются. 4 — よん, 7 — なな.' },
-  { key: 'mai', kj: '枚', kana: 'まい', name: 'плоские предметы', base: ['まい'], f: 'いちまい にまい さんまい よんまい ごまい ろくまい ななまい はちまい きゅうまい じゅうまい', q: 'なんまい', qj: '何枚', qr: 'Сколько марок?',
+  { key: 'mai', mean: 'плоские предметы: бумага, марки, рубашки', ex: 'бумага, марки, рубашки, тарелки', kj: '枚', kana: 'まい', name: 'плоские предметы', base: ['まい'], f: 'いちまい にまい さんまい よんまい ごまい ろくまい ななまい はちまい きゅうまい じゅうまい', q: 'なんまい', qj: '何枚', qr: 'Сколько марок?',
     nouns: [['марка','марки','марок'], ['открытка','открытки','открыток'], ['конверт','конверта','конвертов'], ['рубашка','рубашки','рубашек'], ['футболка','футболки','футболок'], ['билет','билета','билетов'], ['лист бумаги','листа бумаги','листов бумаги'], ['тарелка','тарелки','тарелок'], ['фотография','фотографии','фотографий'], ['диск','диска','дисков']],
     tip: 'Бумага, марки, открытки, рубашки, тарелки. Звуки не меняются.' },
-  { key: 'kai', kj: '回', kana: 'かい', name: 'разы', base: ['かい','がい'], f: 'いっかい にかい さんかい よんかい ごかい ろっかい ななかい はちかい / はっかい きゅうかい じゅっかい / じっかい', q: 'なんかい', qj: '何回', qr: 'Сколько раз?',
+  { key: 'kai', mean: 'разы (сколько раз)', ex: 'сколько раз что-то происходит', kj: '回', kana: 'かい', name: 'разы', base: ['かい','がい'], f: 'いっかい にかい さんかい よんかい ごかい ろっかい ななかい はちかい / はっかい きゅうかい じゅっかい / じっかい', q: 'なんかい', qj: '何回', qr: 'Сколько раз?',
     nouns: [['раз','раза','раз']],
     tip: '1, 6, 8, 10 сливаются с っ: いっかい, ろっかい, はっかい, じゅっかい.' },
-  { key: 'jikan', kj: '時間', kana: 'じかん', name: 'часы (сколько длится)', base: ['じかん'], f: 'いちじかん にじかん さんじかん よじかん ごじかん ろくじかん しちじかん / ななじかん はちじかん くじかん じゅうじかん', q: 'なんじかん', qj: '何時間', qr: 'Сколько часов?',
+  { key: 'jikan', mean: 'часы (сколько длится)', ex: 'сколько часов длится', kj: '時間', kana: 'じかん', name: 'часы (сколько длится)', base: ['じかん'], f: 'いちじかん にじかん さんじかん よじかん ごじかん ろくじかん しちじかん / ななじかん はちじかん くじかん じゅうじかん', q: 'なんじかん', qj: '何時間', qr: 'Сколько часов?',
     nouns: [['час','часа','часов']],
     tip: '4 — よじかん, 7 — しちじかん, 9 — くじかん. Как у 時, только длительность.' },
-  { key: 'shuukan', kj: '週間', kana: 'しゅうかん', name: 'недели', base: ['しゅうかん','じゅうかん'], f: 'いっしゅうかん にしゅうかん さんしゅうかん よんしゅうかん ごしゅうかん ろくしゅうかん ななしゅうかん はっしゅうかん きゅうしゅうかん じゅっしゅうかん / じっしゅうかん', q: 'なんしゅうかん', qj: '何週間', qr: 'Сколько недель?',
+  { key: 'shuukan', mean: 'недели (сколько длится)', ex: 'сколько недель длится', kj: '週間', kana: 'しゅうかん', name: 'недели', base: ['しゅうかん','じゅうかん'], f: 'いっしゅうかん にしゅうかん さんしゅうかん よんしゅうかん ごしゅうかん ろくしゅうかん ななしゅうかん はっしゅうかん きゅうしゅうかん じゅっしゅうかん / じっしゅうかん', q: 'なんしゅうかん', qj: '何週間', qr: 'Сколько недель?',
     nouns: [['неделя','недели','недель']],
     tip: '1, 8, 10 → っ: いっしゅうかん, はっしゅうかん, じゅっしゅうかん.' },
-  { key: 'kagetsu', kj: 'か月', kana: 'かげつ', name: 'месяцы (сколько длится)', base: ['かげつ','がげつ'], f: 'いっかげつ にかげつ さんかげつ よんかげつ ごかげつ ろっかげつ ななかげつ はちかげつ / はっかげつ きゅうかげつ じゅっかげつ / じっかげつ', q: 'なんかげつ', qj: '何か月', qr: 'Сколько месяцев?',
+  { key: 'kagetsu', mean: 'месяцы (сколько длится)', ex: 'сколько месяцев длится', kj: 'か月', kana: 'かげつ', name: 'месяцы (сколько длится)', base: ['かげつ','がげつ'], f: 'いっかげつ にかげつ さんかげつ よんかげつ ごかげつ ろっかげつ ななかげつ はちかげつ / はっかげつ きゅうかげつ じゅっかげつ / じっかげつ', q: 'なんかげつ', qj: '何か月', qr: 'Сколько месяцев?',
     nouns: [['месяц','месяца','месяцев']],
     tip: '1, 6, 8, 10 → っ: いっかげつ, ろっかげつ, はっかげつ, じゅっかげつ. Не путать с がつ (название месяца).' },
-  { key: 'nen', kj: '年', kana: 'ねん', name: 'годы', base: ['ねん'], f: 'いちねん にねん さんねん よねん ごねん ろくねん しちねん / ななねん はちねん きゅうねん / くねん じゅうねん', q: 'なんねん', qj: '何年', qr: 'Сколько лет?',
+  { key: 'nen', mean: 'годы (сколько длится)', ex: 'сколько лет длится', kj: '年', kana: 'ねん', name: 'годы', base: ['ねん'], f: 'いちねん にねん さんねん よねん ごねん ろくねん しちねん / ななねん はちねん きゅうねん / くねん じゅうねん', q: 'なんねん', qj: '何年', qr: 'Сколько лет?',
     nouns: [['год','года','лет']],
     tip: '4 — よねん, 7 — しちねん или ななねん, 9 — きゅうねん.' },
-  { key: 'nichi', kj: '日', kana: 'にち', name: 'дни (сколько длится)', base: ['にち'], f: 'いちにち ふつか みっか よっか いつか むいか なのか ようか ここのか とおか', q: 'なんにち', qj: '何日', qr: 'Сколько дней?', old: 'ур. 5',
+  { key: 'nichi', mean: 'дни (сколько длится)', ex: 'сколько дней длится', kj: '日', kana: 'にち', name: 'дни (сколько длится)', base: ['にち'], f: 'いちにち ふつか みっか よっか いつか むいか なのか ようか ここのか とおか', q: 'なんにち', qj: '何日', qr: 'Сколько дней?', old: 'ур. 5',
     nouns: [['день','дня','дней']],
     tip: '1 день — いちにち (а 1-е число — ついたち). Со 2 до 10 — как в датах: ふつか… とおか.' },
-  { key: 'sai', kj: '歳', kana: 'さい', name: 'возраст', base: ['さい','ざい'], f: 'いっさい にさい さんさい よんさい ごさい ろくさい ななさい はっさい きゅうさい じゅっさい / じっさい', q: 'なんさい', qj: '何歳', qr: 'Сколько лет (возраст)?', old: 'ур. 1',
+  { key: 'sai', mean: 'возраст (сколько лет)', ex: 'сколько лет человеку', kj: '歳', kana: 'さい', name: 'возраст', base: ['さい','ざい'], f: 'いっさい にさい さんさい よんさい ごさい ろくさい ななさい はっさい きゅうさい じゅっさい / じっさい', q: 'なんさい', qj: '何歳', qr: 'Сколько лет (возраст)?', old: 'ур. 1',
     nouns: [['год (возраст)','года (возраст)','лет (возраст)']],
     tip: '1, 8, 10 → っ: いっさい, はっさい, じゅっさい. Вежливо спросить возраст — おいくつ.' },
-  { key: 'kaif', kj: '階', kana: 'かい', name: 'этажи', base: ['かい','がい'], f: 'いっかい にかい さんがい よんかい ごかい ろっかい ななかい はちかい / はっかい きゅうかい じゅっかい / じっかい', q: 'なんがい', qj: '何階', qr: 'Какой этаж?', old: 'ур. 3',
+  { key: 'kaif', mean: 'этажи', ex: 'номер этажа', kj: '階', kana: 'かい', name: 'этажи', base: ['かい','がい'], f: 'いっかい にかい さんがい よんかい ごかい ろっかい ななかい はちかい / はっかい きゅうかい じゅっかい / じっかい', q: 'なんがい', qj: '何階', qr: 'Какой этаж?', old: 'ур. 3',
     nouns: null, fmt: n => `${n}-й этаж`,
     tip: '3 и «какой» — озвончение: さんがい, なんがい. 1, 6, 8, 10 → っ.' },
-  { key: 'ji', kj: '時', kana: 'じ', name: 'время на часах', base: ['じ'], f: 'いちじ にじ さんじ よじ ごじ ろくじ しちじ はちじ くじ じゅうじ', q: 'なんじ', qj: '何時', qr: 'Который час?', old: 'ур. 4',
+  { key: 'ji', mean: 'время на часах (который час)', ex: 'который час', kj: '時', kana: 'じ', name: 'время на часах', base: ['じ'], f: 'いちじ にじ さんじ よじ ごじ ろくじ しちじ はちじ くじ じゅうじ', q: 'なんじ', qj: '何時', qr: 'Который час?', old: 'ур. 4',
     nouns: null, fmt: n => `${n}:00`,
     tip: '4 — よじ, 7 — しちじ, 9 — くじ.' },
-  { key: 'fun', kj: '分', kana: 'ふん', name: 'минуты', base: ['ふん','ぷん','ぶん'], f: 'いっぷん にふん さんぷん よんぷん ごふん ろっぷん ななふん はちふん / はっぷん きゅうふん じゅっぷん / じっぷん', q: 'なんぷん', qj: '何分', qr: 'Сколько минут?', old: 'ур. 4',
+  { key: 'fun', mean: 'минуты', ex: 'сколько минут; минуты на часах', kj: '分', kana: 'ふん', name: 'минуты', base: ['ふん','ぷん','ぶん'], f: 'いっぷん にふん さんぷん よんぷん ごふん ろっぷん ななふん はちふん / はっぷん きゅうふん じゅっぷん / じっぷん', q: 'なんぷん', qj: '何分', qr: 'Сколько минут?', old: 'ур. 4',
     nouns: [['минута','минуты','минут']],
     tip: 'ふん после 2, 5, 7, 9. ぷん после 1, 3, 4, 6, 8, 10: いっぷん, さんぷん, よんぷん, ろっぷん, じゅっぷん.' },
-  { key: 'gatsu', kj: '月', kana: 'がつ', name: 'названия месяцев', base: ['がつ'], f: 'いちがつ にがつ さんがつ しがつ ごがつ ろくがつ しちがつ はちがつ くがつ じゅうがつ', q: 'なんがつ', qj: '何月', qr: 'Какой месяц?', old: 'ур. 5',
+  { key: 'gatsu', mean: 'названия месяцев', ex: 'январь, февраль, март…', kj: '月', kana: 'がつ', name: 'названия месяцев', base: ['がつ'], f: 'いちがつ にがつ さんがつ しがつ ごがつ ろくがつ しちがつ はちがつ くがつ じゅうがつ', q: 'なんがつ', qj: '何月', qr: 'Какой месяц?', old: 'ур. 5',
     nouns: null, fmt: n => ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь'][n - 1],
     tip: '4 — しがつ, 7 — しちがつ, 9 — くがつ.' },
-  { key: 'satsu', kj: '冊', kana: 'さつ', name: 'книги, тетради', base: ['さつ','ざつ'], f: 'いっさつ にさつ さんさつ よんさつ ごさつ ろくさつ ななさつ はっさつ きゅうさつ じゅっさつ / じっさつ', q: 'なんさつ', qj: '何冊', qr: 'Сколько книг?', old: 'доп.',
+  { key: 'satsu', mean: 'книги, тетради, журналы', ex: 'книги, тетради, журналы, словари', kj: '冊', kana: 'さつ', name: 'книги, тетради', base: ['さつ','ざつ'], f: 'いっさつ にさつ さんさつ よんさつ ごさつ ろくさつ ななさつ はっさつ きゅうさつ じゅっさつ / じっさつ', q: 'なんさつ', qj: '何冊', qr: 'Сколько книг?', old: 'доп.',
     nouns: [['книга','книги','книг'], ['тетрадь','тетради','тетрадей'], ['журнал','журнала','журналов'], ['словарь','словаря','словарей'], ['блокнот','блокнота','блокнотов'], ['учебник','учебника','учебников'], ['том манги','тома манги','томов манги']],
     tip: 'Книги, тетради, журналы, словари. 1, 8, 10 → っ: いっさつ, はっさつ, じゅっさつ.' }
 ];
 const countPhrase = w => {
   const co = COUNTERS[w.l - 1];
-  if (!co.nouns) return w.r;
+  if (!co.nouns || w.t === 'CM') return w.r;
   const f = co.nouns[Math.floor(Math.random() * co.nouns.length)];
   return w.n === 0 ? `Сколько ${f[2]}?` : `${w.n} ${ruPlural(w.n, f)}`;
 };
@@ -1199,10 +1212,11 @@ COUNTERS.forEach((c, ci) => {
   forms.forEach((k, i) => {
     const n = i + 1;
     const j = c.key === 'tsu' ? (n === 10 ? '10' : n + 'つ') : n + c.kj;
-    const r = c.fmt ? c.fmt(n) : `${n} ${ruPlural(n, c.nouns[(n - 1) % c.nouns.length])}`;
+    const r = c.fmt ? c.fmt(n) : `${n} ${ruPlural(n, c.nouns[0])}`;
     CWORDS.push({ set: 'count', id: `c-${c.key}-${n}`, l: ci + 1, k, j, r, t: c.key, n });
   });
   CWORDS.push({ set: 'count', id: `c-${c.key}-q`, l: ci + 1, k: c.q, j: c.qj, r: c.qr, t: c.key, n: 0 });
+  CWORDS.push({ set: 'count', id: `cm-${c.key}`, l: ci + 1, k: c.kana, j: c.kj, r: c.mean, t: 'CM' });
 });
 const ALL = WORDS.concat(KWORDS, CWORDS);
 const byId = Object.fromEntries(ALL.map(w => [w.id, w]));
@@ -1268,6 +1282,10 @@ const hasKanji = w => w.j && w.j !== w.k;
 /* ---------- how each question kind looks ---------- */
 // vocab: jr (яп→рус), rj (рус→яп); kanji: read, mean, write
 function promptHTML(w, q) {
+  if (w.set === 'count' && w.t === 'CM') {
+    if (q === 'cmb') return `<span class="tag">Счёт · смысл</span><div class="ru-big">${esc(w.r)}</div><div class="q-ask">Какой суффикс?</div>`;
+    return `<span class="tag">Счёт · смысл</span>${speakBtn()}<div class="jp-huge">${esc(w.j)}</div>${w.j !== w.k ? `<div class="jp-kanji">${esc(w.k)}</div>` : ''}<div class="q-ask">Что считают этим суффиксом?</div>`;
+  }
   if (w.set === 'count') {
     if (q === 'cg') return `<span class="tag">Счёт</span><div class="ru-big">${esc(w._r || w.r)}</div><div class="q-ask">Как сказать по-японски?</div>`;
     return `<span class="tag">Счёт · ${esc(COUNTERS[w.l - 1].kj)}</span><div class="jp-big">${esc(w.j)}</div><div class="q-sub">${esc(w._r || w.r)}</div><div class="q-ask">Как читается?</div>`;
@@ -1284,9 +1302,11 @@ function promptHTML(w, q) {
     case 'write': return `${tag}${speakBtn()}<div class="jp-big">${esc(w.k)}</div><div class="q-sub">${esc(w.r)}</div><div class="q-ask">${w.t === 'K' ? 'Какой кандзи?' : 'Как пишется?'}</div>`;
   }
 }
-const labelKey = (o, q) => (q === 'jr' || q === 'mean') ? o.r : (q === 'write' ? o.j : o.k);
+const labelKey = (o, q) => q === 'cmf' ? o.r : q === 'cmb' ? o.j : (q === 'jr' || q === 'mean') ? o.r : (q === 'write' ? o.j : o.k);
 function optHTML(o, q) {
   if (q === 'cr' || q === 'cg') return `<span class="o-jp">${esc(o.k)}</span>`;
+  if (q === 'cmf') return esc(o.r);
+  if (q === 'cmb') return `<span class="o-jp">${esc(o.j)}</span>${o.j !== o.k ? `<span class="o-kj">${esc(o.k)}</span>` : ''}`;
   if (q === 'jr' || q === 'mean') return esc(o.r);
   if (q === 'write') return `<span class="o-big">${esc(o.j)}</span>`;
   if (q === 'read') return `<span class="o-jp">${esc(o.k)}</span>`;
@@ -1303,6 +1323,11 @@ function chipsHTML(w) {
   return `<div class="rchips">${row('кун', kun)}${row('он', on)}</div>`;
 }
 function fullHTML(w) {
+  if (w.set === 'count' && w.t === 'CM') {
+    const co = COUNTERS[w.l - 1];
+    const ex = CWORDS.filter(x => x.l === w.l && x.n >= 1 && x.n <= 3).map(x => `<span><b>${esc(x.j)}</b> <button class="rlink" data-say="${esc(x.k)}">${esc(x.k)}</button> — ${esc(x.r)}</span>`).join('');
+    return `<div class="jp-huge">${esc(w.j)}</div><div class="jp-kanji"><button class="rlink" data-say="${esc(w.k)}">${esc(w.k)}</button></div><div class="ans-ru">${esc(w.r)}</div><div class="ex">${ex}</div><div class="ctip">${esc(co.tip)}</div>`;
+  }
   if (w.set === 'count') {
     const co = COUNTERS[w.l - 1];
     return `<div class="jp-big">${esc(w.j)}</div><div class="jp-kanji"><button class="rlink" data-say="${esc(w.k)}">${esc(w.k)}</button></div><div class="ans-ru">${esc(w._r || w.r)}</div><div class="ctip">${esc(co.kj)} — ${esc(co.name)}. ${esc(co.tip)}</div>`;
@@ -1323,7 +1348,7 @@ function fullHTML(w) {
 
 /* ---------- home ---------- */
 const cur = () => SETS[S.set];
-const whatOk = w => S.set !== 'kanji' || S.kwhat === 'all' || w.t === S.kwhat;
+const whatOk = w => w.set === 'count' ? (S.cask === 'cm') === (w.t === 'CM') : (S.set !== 'kanji' || S.kwhat === 'all' || w.t === S.kwhat);
 const inLessons = w => S[cur().key].includes(w.l) && whatOk(w);
 const curPool = () => cur().list.filter(w => inLessons(w) && (S.incKnown || !KNOWN[w.id]));
 const curKnown = () => cur().list.filter(w => inLessons(w) && KNOWN[w.id]).length;
@@ -1364,14 +1389,14 @@ function renderHome() {
   $('gDir').classList.toggle('hidden', S.set !== 'vocab' || S.mode === 'write');
   $('modeHint').classList.toggle('hidden', S.mode !== 'write');
   $('modeHint').innerHTML = S.set === 'count'
-    ? 'Пишете чтение числа со счётным суффиксом. Можно ромадзи: sanmai → さんまい. Где допустимы два варианта (じゅっかい / じっかい), подходит любой.'
+    ? (S.cask === 'cm' ? 'Видите смысл и пишете суффикс: «плоские предметы» → まい. Можно ромадзи.' : '') + (S.cask === 'cm' ? '' : 'Пишете чтение числа со счётным суффиксом. Можно ромадзи: sanmai → さんまい. Где допустимы два варианта (じゅっかい / じっかい), подходит любой.')
     : S.set === 'vocab'
     ? 'Видите перевод и пишете слово по-японски. Можно ромадзи, оно само станет каной: kuruma → くるま. Кнопка «あ / ア» рядом с полем переключает хирагану и катакану. Дефис даёт «ー», а n\' — «ん» перед гласной.'
     : 'Видите кандзи или слово и пишете чтение. Можно ромадзи: yama → やま. Для отдельного кандзи нужно написать все чтения: кун хираганой, он катаканой (ромадзи само превратится в нужную азбуку).';
   $('gKanji').classList.toggle('hidden', S.set !== 'vocab');
   $('gAsk').classList.toggle('hidden', S.set !== 'kanji' || S.mode === 'write');
   $('gCAsk').classList.toggle('hidden', S.set !== 'count');
-  $('caskHint').textContent = { cr: 'Видите «3枚 · 3 марки», вспоминаете чтение: さんまい.', cg: 'Видите только «3 марки»: нужно самой выбрать суффикс и прочитать.', mix: 'Оба типа вопросов вперемешку.' }[S.cask];
+  $('caskHint').textContent = { cm: 'Сам суффикс без чисел: 枚 まい → «плоские предметы». И наоборот: по смыслу вспомнить суффикс. С этого удобно начать.', cr: 'Видите «3枚 · 3 марки», вспоминаете чтение: さんまい.', cg: 'Видите только «3 марки»: нужно самой подобрать суффикс и прочитать.', mix: 'Чтение и подбор вперемешку.' }[S.cask];
   $('gWhat').classList.toggle('hidden', S.set !== 'kanji');
   $('askHint').textContent = {
     read: 'Видите кандзи или слово, выбираете чтение.',
@@ -1386,7 +1411,7 @@ function renderHome() {
   $('startMist').disabled = m === 0;
   $('startMist').textContent = m ? `Работа над ошибками (${m})` : 'Работа над ошибками';
   $('poolInfo').textContent = !pool ? (S.set === 'count' ? 'Выберите хотя бы один суффикс' : 'Выберите хотя бы один урок')
-    : S.set === 'count' ? `${S.cl.length} суфф., ${pool} вопросов` : S.set === 'kanji' ? (S.kwhat === 'K' ? `${pool} кандзи` : S.kwhat === 'w' ? `${pool} слов с кандзи` : `${curPool().filter(w => w.t === 'K').length} кандзи и ${curPool().filter(w => w.t === 'w').length} слов с ними`) : `В выбранных уроках ${pool} слов и фраз`;
+    : S.set === 'count' ? (S.cask === 'cm' ? `${pool} суффиксов` : `${S.cl.length} суфф., ${pool} вопросов`) : S.set === 'kanji' ? (S.kwhat === 'K' ? `${pool} кандзи` : S.kwhat === 'w' ? `${pool} слов с кандзи` : `${curPool().filter(w => w.t === 'K').length} кандзи и ${curPool().filter(w => w.t === 'w').length} слов с ними`) : `В выбранных уроках ${pool} слов и фраз`;
   const kn = curKnown();
   $('gKnown').classList.toggle('hidden', !kn);
   $('tKnown').setAttribute('aria-pressed', S.incKnown);
@@ -1413,6 +1438,7 @@ document.querySelectorAll('[data-exit]').forEach(b => b.onclick = () => { render
 /* ---------- session ---------- */
 let sess = null;
 function pickQ() {
+  if (S.set === 'count' && S.cask === 'cm') return S.mode === 'write' ? 'cmb' : (Math.random() < .5 ? 'cmf' : 'cmb');
   if (S.set === 'count') return S.cask === 'mix' ? (Math.random() < .5 ? 'cr' : 'cg') : S.cask;
   if (S.mode === 'write') return S.set === 'vocab' ? 'tv' : 'tk';
   if (S.set === 'vocab') return S.dir === 'mix' ? (Math.random() < .5 ? 'jr' : 'rj') : S.dir;
@@ -1454,7 +1480,7 @@ function countDistractors(w, q) {
   return pick;
 }
 function distractors(w, q) {
-  if (w.set === 'count') return countDistractors(w, q);
+  if (w.set === 'count' && w.t !== 'CM') return countDistractors(w, q);
   const label = x => labelKey(x, q);
   const seen = new Set([label(w)]);
   const pick = [];
@@ -1773,6 +1799,7 @@ $('rHome').onclick = () => { renderHome(); show('home'); };
 
 /* ---------- list ---------- */
 let listL = 0, listF = 'all';
+const listOpen = new Set();
 const norm = s => s.toLowerCase().replace(/ё/g, 'е');
 const hit = (w, q) => !q || norm(w.k + ' ' + w.j + ' ' + w.r).includes(q);
 const pass = w => listF === 'all' || (listF === 'known') === !!KNOWN[w.id];
@@ -1789,12 +1816,17 @@ function renderList() {
     if (listL && l !== listL) continue;
     let part = '';
     if (S.set === 'count') {
-      const co = COUNTERS[l - 1];
-      const items = CWORDS.filter(w => w.l === l);
-      if (q && !items.some(w => hit(w, q)) && !norm(co.name + ' ' + co.kana + ' ' + co.kj).includes(q)) continue;
-      const rows = items.filter(pass).map(w => `<div class="lrow${kcls(w)}" data-id="${w.id}"><span class="lmain">${dot(w)}<span class="jp">${esc(w.j)}</span><span class="kj">${esc(w.k)}</span></span><span class="ru">${esc(w.r)}</span>${kbtn(w)}</div>`).join('');
-      if (!rows) continue;
-      html += `<h2 class="lhead">${esc(co.kj)} · ${esc(co.kana)} — ${esc(co.name)}${co.old ? ` (${co.old})` : ''}</h2><div class="kblock"><div class="ctip ctip-l">${esc(co.tip)}</div>${rows}</div>`;
+      const co = COUNTERS[l - 1], m = byId[`cm-${co.key}`];
+      const items = CWORDS.filter(w => w.l === l && w.t !== 'CM');
+      if (q && !items.some(w => hit(w, q)) && !hit(m, q)) continue;
+      const rowsAll = items.filter(pass);
+      if (!pass(m) && !rowsAll.length) continue;
+      const open = listOpen.has(l) || listL === l || !!q;
+      const rows = open ? rowsAll.map(w => `<div class="lrow${kcls(w)}" data-id="${w.id}"><span class="lmain">${dot(w)}<span class="jp">${esc(w.j)}</span><span class="kj">${esc(w.k)}</span></span><span class="ru">${esc(w.r)}</span>${kbtn(w)}</div>`).join('') : '';
+      html += `<div class="cblock${open ? ' open' : ''}">
+        <div class="chead lrow${kcls(m)}" data-toggle="${l}" role="button" tabindex="0" aria-expanded="${open}"><span class="ckj" lang="ja">${esc(co.kj)}</span><span class="cinfo"><b>${dot(m)}<span lang="ja">${esc(co.kana)}</span> — ${esc(co.name)}${co.old ? ` <i>${esc(co.old)}</i>` : ''}</b><span>${esc(co.ex)}</span></span>${kbtn(m)}<span class="chev" aria-hidden="true">›</span></div>
+        ${open ? `<div class="ctip ctip-l">${esc(co.tip)}</div>${rows}` : ''}
+      </div>`;
       continue;
     }
     if (S.set === 'vocab') {
@@ -1818,7 +1850,7 @@ function renderList() {
   const empty = listF === 'known' && !q ? 'Пока ничего не отмечено как выученное. Отметить можно галочкой во вкладке «Все» или «Учу».' : 'Ничего не нашлось. Попробуйте другое слово или вкладку «Все».';
   $('lBody').innerHTML = html || `<p class="hint">${empty}</p>`;
 }
-$('openList').onclick = () => { listL = 0; listF = 'all'; $('lSearch').value = ''; renderList(); show('list'); };
+$('openList').onclick = () => { listL = 0; listF = 'all'; listOpen.clear(); $('lSearch').value = ''; renderList(); show('list'); };
 $('lTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; listL = +b.dataset.l; renderList(); });
 $('lFilter').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; listF = b.dataset.v; renderList(); });
 $('lSearch').addEventListener('input', renderList);
@@ -1835,8 +1867,11 @@ $('lBody').addEventListener('click', e => {
     } else renderList();
     return;
   }
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { const l = +tg.dataset.toggle; if (listOpen.has(l)) listOpen.delete(l); else listOpen.add(l); renderList(); return; }
   const r = e.target.closest('[data-id]'); if (r) speak(byId[r.dataset.id]);
 });
+$('lBody').addEventListener('keydown', e => { const tg = e.target.closest('[data-toggle]'); if (tg && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tg.click(); } });
 
 /* ---------- progress transfer ---------- */
 function syncCode() {
